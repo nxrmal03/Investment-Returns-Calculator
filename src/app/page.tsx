@@ -99,6 +99,12 @@ export default function Home() {
             >
               Capital Slot Planner →
             </Link>
+            <Link
+              href="/news"
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-xs font-semibold text-zinc-600 shadow-sm transition hover:border-blue-400 hover:text-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-blue-500 dark:hover:text-blue-400"
+            >
+              Daily Read →
+            </Link>
             {isSignedIn ? (
               <UserButton />
             ) : (
