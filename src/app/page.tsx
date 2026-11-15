@@ -61,19 +61,12 @@ export default function Home() {
   const errors = useMemo(() => validate(values), [values]);
   const hasErrors = Object.keys(errors).length > 0;
   const [news, setNews] = useState<NewsArticle[]>([]);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     fetch("/api/news?type=general")
       .then((r) => r.json())
-      .then((d) => Array.isArray(d) && setNews(d.slice(0, 4)))
+      .then((d) => Array.isArray(d) && setNews(d.slice(0, 3)))
       .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const result = useMemo(() => {
@@ -88,38 +81,34 @@ export default function Home() {
   }, [hasErrors, values]);
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="min-h-screen" style={{ background: "var(--bg)" }}>
+
       {/* Nav */}
-      <nav className={[
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "border-b border-[var(--card-border)] bg-[var(--background)]/90 backdrop-blur-xl shadow-sm"
-          : "bg-transparent",
-      ].join(" ")}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-          <div className="flex items-center gap-8">
-            <span className="text-sm font-bold tracking-tight text-[var(--foreground)]">
-              <span className="text-indigo-500">◆</span> InvestIQ
+      <nav className="border-b sticky top-0 z-50 backdrop-blur-md" style={{ borderColor: "var(--border)", background: "color-mix(in srgb, var(--bg) 85%, transparent)" }}>
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
+          <div className="flex items-center gap-7">
+            <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+              InvestIQ
             </span>
-            <div className="hidden items-center gap-6 text-sm font-medium text-[var(--muted-fg)] md:flex">
-              <a href="#calculator" className="transition hover:text-[var(--foreground)]">Calculator</a>
-              <Link href="/capital-planner" className="transition hover:text-[var(--foreground)]">Capital Planner</Link>
-              <Link href="/news" className="transition hover:text-[var(--foreground)]">Daily Read</Link>
+            <div className="hidden items-center gap-5 text-sm md:flex" style={{ color: "var(--text-muted)" }}>
+              <a href="#calculator" className="transition hover:text-[var(--text)]">Calculator</a>
+              <Link href="/capital-planner" className="transition hover:text-[var(--text)]">Capital Planner</Link>
+              <Link href="/news" className="transition hover:text-[var(--text)]">Daily Read</Link>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {isSignedIn ? (
               <UserButton />
             ) : (
               <>
                 <SignInButton mode="modal">
-                  <button className="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--muted-fg)] transition hover:text-[var(--foreground)]">
+                  <button className="rounded-lg px-3 py-1.5 text-sm transition" style={{ color: "var(--text-muted)" }}>
                     Sign in
                   </button>
                 </SignInButton>
                 <SignUpButton mode="modal">
-                  <button className="rounded-lg bg-indigo-500 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-600">
-                    Get started
+                  <button className="rounded-lg px-4 py-1.5 text-sm font-medium transition" style={{ background: "var(--accent)", color: "var(--accent-fg)" }}>
+                    Sign up
                   </button>
                 </SignUpButton>
               </>
@@ -130,187 +119,136 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section className="relative overflow-hidden px-6 pb-24 pt-20 text-center">
-        {/* background blobs */}
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[120px]" />
-          <div className="absolute right-0 top-32 h-72 w-72 rounded-full bg-sky-400/10 blur-[80px]" />
-          <div className="absolute left-0 top-48 h-72 w-72 rounded-full bg-violet-500/10 blur-[80px]" />
-        </div>
-
-        <div className="mx-auto max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/60 bg-indigo-50/80 px-4 py-1.5 text-xs font-semibold text-indigo-600 backdrop-blur dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-indigo-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-            Free · No signup required · Real-time
+      <section className="border-b px-5 py-16 text-center" style={{ borderColor: "var(--border)", background: "var(--bg-subtle)" }}>
+        <div className="mx-auto max-w-2xl">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium" style={{ borderColor: "var(--border)", background: "var(--surface)", color: "var(--text-muted)" }}>
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--accent)" }} />
+            Free · Real-time market data
           </div>
-          <h1 className="mt-6 text-5xl font-bold tracking-tight text-[var(--foreground)] sm:text-6xl">
-            Your money,{" "}
-            <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 bg-clip-text text-transparent">
-              working harder
-            </span>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl" style={{ color: "var(--text)" }}>
+            Plan your investments
+            <br />
+            <span style={{ color: "var(--accent)" }}>with confidence</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted-fg)]">
-            Calculate compound returns, plan capital allocation, and stay ahead with real-time market news — all in one place.
+          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
+            Calculate compound returns, plan capital allocation, and read daily market news — all in one clean tool.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#calculator"
-              className="rounded-xl bg-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-600 hover:shadow-indigo-500/40"
+              className="rounded-lg px-5 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-90"
+              style={{ background: "var(--accent)", color: "var(--accent-fg)" }}
             >
-              Start calculating →
+              Open calculator
             </a>
             <Link
               href="/news"
-              className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] px-6 py-3 text-sm font-semibold text-[var(--foreground)] shadow-sm transition hover:border-indigo-300 dark:hover:border-indigo-500/40"
+              className="rounded-lg border px-5 py-2.5 text-sm font-medium transition hover:border-[var(--border-strong)]"
+              style={{ background: "var(--surface)", borderColor: "var(--border)", color: "var(--text)" }}
             >
-              Today&apos;s market news
+              Today&apos;s news →
             </Link>
           </div>
-        </div>
-
-        {/* Stats row */}
-        <div className="mx-auto mt-16 grid max-w-2xl grid-cols-3 gap-4">
-          {[
-            { label: "Compound formula", value: "A = P(1+r)ᵗ" },
-            { label: "SIP supported", value: "Monthly SIP" },
-            { label: "Live market data", value: "Finnhub + NSE" },
-          ].map((s) => (
-            <div key={s.label} className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 shadow-sm">
-              <div className="text-lg font-bold text-[var(--foreground)]">{s.value}</div>
-              <div className="mt-1 text-xs text-[var(--muted-fg)]">{s.label}</div>
-            </div>
-          ))}
         </div>
       </section>
 
       {/* Calculator */}
-      <section id="calculator" className="px-6 pb-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-[var(--foreground)]">
+      <section id="calculator" className="border-b px-5 py-14" style={{ borderColor: "var(--border)" }}>
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-8">
+            <h2 className="text-xl font-semibold" style={{ color: "var(--text)" }}>
               Investment Returns Calculator
             </h2>
-            <p className="mt-3 text-[var(--muted-fg)]">
-              Adjust inputs to see your projected returns instantly. Switch between lump sum and SIP.
+            <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>
+              Adjust inputs below — results update instantly.
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="space-y-6">
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="space-y-5">
               <InvestmentForm values={values} errors={errors} onChange={setValues} />
-
-              {/* Quick note */}
-              <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-5 shadow-sm">
-                <div className="flex items-start gap-3">
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
-                    ⚡
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-[var(--foreground)]">Educational estimate</div>
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--muted-fg)]">
-                      Markets fluctuate and actual returns will differ. Use this as a planning tool, not a guarantee.
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                      <StatusPill label="INR" value={formatINR(1234567)} />
-                      <StatusPill label="Updates" value="Real-time" tone="success" />
-                      <StatusPill
-                        label="Validation"
-                        value={hasErrors ? "Fix inputs" : "All good"}
-                        tone={hasErrors ? "danger" : "success"}
-                      />
-                    </div>
-                  </div>
+              <div className="rounded-xl border p-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <p className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>
+                  ⚡ Educational estimate — markets fluctuate and actual returns will differ.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Chip label="Format" value={formatINR(1234567)} />
+                  <Chip label="Validation" value={hasErrors ? "Fix inputs" : "All good"} tone={hasErrors ? "warn" : "ok"} />
                 </div>
               </div>
             </div>
-
-            <div className="space-y-6">
+            <div className="space-y-5">
               <ResultsDisplay
                 totalInvested={result.totalInvested}
                 estimatedReturns={result.estimatedReturns}
                 totalValue={result.totalValue}
               />
-              <ReturnsPieChart
-                invested={result.totalInvested}
-                returns={result.estimatedReturns}
-              />
+              <ReturnsPieChart invested={result.totalInvested} returns={result.estimatedReturns} />
             </div>
           </div>
         </div>
       </section>
 
       {/* News preview */}
-      <section className="border-t border-[var(--card-border)] bg-[var(--muted)] px-6 py-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <section className="border-b px-5 py-14" style={{ borderColor: "var(--border)", background: "var(--bg-subtle)" }}>
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-6 flex items-end justify-between">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-widest text-indigo-500">Market Intel</div>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--foreground)]">
-                Today&apos;s Trading News
-              </h2>
-              <p className="mt-2 text-[var(--muted-fg)]">
-                Latest headlines from global markets, refreshed every 5 minutes.
-              </p>
+              <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--accent)" }}>Market Intel</p>
+              <h2 className="mt-1 text-xl font-semibold" style={{ color: "var(--text)" }}>Today&apos;s Trading News</h2>
             </div>
-            <Link
-              href="/news"
-              className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] px-5 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm transition hover:border-indigo-300 dark:hover:border-indigo-500/40"
-            >
-              Full news feed →
+            <Link href="/news" className="text-sm font-medium transition hover:opacity-70" style={{ color: "var(--accent)" }}>
+              View all →
             </Link>
           </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             {news.length > 0
-              ? news.map((a) => <NewsPreviewCard key={a.id} article={a} />)
-              : Array.from({ length: 4 }).map((_, i) => <SkeletonNewsCard key={i} />)}
+              ? news.map((a) => <NewsCard key={a.id} article={a} />)
+              : Array.from({ length: 3 }).map((_, i) => <SkeletonCard key={i} />)}
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--card-border)] px-6 py-10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-sm font-bold text-[var(--foreground)]">
-            <span className="text-indigo-500">◆</span> InvestIQ
+      <footer className="px-5 py-8">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4">
+          <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>InvestIQ</span>
+          <div className="flex gap-5 text-xs" style={{ color: "var(--text-muted)" }}>
+            <Link href="/capital-planner" className="hover:text-[var(--text)] transition">Capital Planner</Link>
+            <Link href="/news" className="hover:text-[var(--text)] transition">Daily Read</Link>
           </div>
-          <div className="flex flex-wrap gap-6 text-xs text-[var(--muted-fg)]">
-            <Link href="/capital-planner" className="transition hover:text-[var(--foreground)]">Capital Planner</Link>
-            <Link href="/news" className="transition hover:text-[var(--foreground)]">Daily Read</Link>
-          </div>
-          <p className="text-xs text-[var(--muted-fg)]">
-            For educational purposes only. Not financial advice.
-          </p>
+          <span className="text-xs" style={{ color: "var(--text-faint)" }}>For educational purposes only.</span>
         </div>
       </footer>
     </div>
   );
 }
 
-function NewsPreviewCard({ article }: { article: NewsArticle }) {
+function NewsCard({ article }: { article: NewsArticle }) {
   return (
     <a
       href={article.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--card-border)] bg-[var(--card)] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-xl border transition hover:shadow-md"
+      style={{ background: "var(--surface)", borderColor: "var(--border)" }}
     >
       {article.image && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={article.image}
           alt=""
-          className="h-36 w-full object-cover"
+          className="h-32 w-full object-cover"
           onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
         />
       )}
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center gap-2 text-[10px] font-medium text-[var(--muted-fg)]">
+      <div className="flex flex-1 flex-col p-3">
+        <div className="flex items-center gap-1.5 text-[10px]" style={{ color: "var(--text-faint)" }}>
           <span>{article.source}</span>
           <span>·</span>
           <span>{timeAgo(article.datetime)}</span>
         </div>
-        <p className="mt-2 flex-1 text-sm font-semibold leading-snug text-[var(--foreground)] group-hover:text-indigo-500 transition-colors line-clamp-3">
+        <p className="mt-1.5 flex-1 text-sm font-medium leading-snug transition-colors group-hover:text-[var(--accent)] line-clamp-3" style={{ color: "var(--text)" }}>
           {article.headline}
         </p>
       </div>
@@ -318,27 +256,29 @@ function NewsPreviewCard({ article }: { article: NewsArticle }) {
   );
 }
 
-function SkeletonNewsCard() {
+function SkeletonCard() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--card-border)] bg-[var(--card)]">
-      <div className="h-36 animate-pulse bg-[var(--muted)]" />
-      <div className="p-4 space-y-2">
-        <div className="h-3 w-20 animate-pulse rounded bg-[var(--muted)]" />
-        <div className="h-4 w-full animate-pulse rounded bg-[var(--muted)]" />
-        <div className="h-4 w-4/5 animate-pulse rounded bg-[var(--muted)]" />
+    <div className="overflow-hidden rounded-xl border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+      <div className="h-32 animate-pulse" style={{ background: "var(--bg-subtle)" }} />
+      <div className="p-3 space-y-2">
+        <div className="h-2.5 w-16 animate-pulse rounded" style={{ background: "var(--bg-subtle)" }} />
+        <div className="h-3.5 w-full animate-pulse rounded" style={{ background: "var(--bg-subtle)" }} />
+        <div className="h-3.5 w-4/5 animate-pulse rounded" style={{ background: "var(--bg-subtle)" }} />
       </div>
     </div>
   );
 }
 
-function StatusPill({ label, value, tone = "neutral" }: { label: string; value: string; tone?: "neutral" | "success" | "danger" }) {
-  const cls =
-    tone === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300"
-    : tone === "danger" ? "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300"
-    : "border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-fg)]";
+function Chip({ label, value, tone = "neutral" }: { label: string; value: string; tone?: "neutral" | "ok" | "warn" }) {
+  const style =
+    tone === "ok"
+      ? { background: "#ecfdf5", color: "#065f46", border: "1px solid #a7f3d0" }
+      : tone === "warn"
+      ? { background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }
+      : { background: "var(--bg-subtle)", color: "var(--text-muted)", border: "1px solid var(--border)" };
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${cls}`}>
-      <span className="opacity-70">{label}:</span>
+    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium" style={style}>
+      <span style={{ opacity: 0.7 }}>{label}:</span>
       <span className="font-semibold">{value}</span>
     </span>
   );

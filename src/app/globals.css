@@ -3,46 +3,51 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8f8fb;
-  --foreground: #0a0a0f;
-  --card: #ffffff;
-  --card-border: rgba(0,0,0,0.07);
-  --muted: #f1f1f6;
-  --muted-fg: #71717a;
-  --accent: #6366f1;
-  --accent-light: #eef2ff;
+  --bg:        #faf9f7;
+  --bg-subtle: #f3f1ec;
+  --surface:   #ffffff;
+  --border:    #e8e4dc;
+  --border-strong: #d4cfc5;
+  --text:      #1a1915;
+  --text-muted:#6b6760;
+  --text-faint:#a09d97;
+  --accent:    #d97706;
+  --accent-fg: #ffffff;
+  --accent-subtle: #fef3c7;
+  --accent-muted:  #92400e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 .dark {
-  --background: #07070f;
-  --foreground: #f4f4f8;
-  --card: #0f0f1a;
-  --card-border: rgba(255,255,255,0.08);
-  --muted: #141420;
-  --muted-fg: #71717a;
-  --accent: #818cf8;
-  --accent-light: #1e1b4b;
+  --bg:        #1a1915;
+  --bg-subtle: #211f1b;
+  --surface:   #252320;
+  --border:    #333028;
+  --border-strong: #4a4640;
+  --text:      #f5f4ef;
+  --text-muted:#a09d97;
+  --text-faint:#6b6760;
+  --accent:    #f59e0b;
+  --accent-fg: #1a1915;
+  --accent-subtle: #292218;
+  --accent-muted:  #fbbf24;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* smooth scrolling */
 html { scroll-behavior: smooth; }
 
-/* custom scrollbar */
-::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(100,100,120,0.3); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(100,100,120,0.5); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
