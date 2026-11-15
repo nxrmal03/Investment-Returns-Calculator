@@ -12,68 +12,60 @@ export function ResultsDisplay({
   totalValue: number;
 }) {
   const positiveReturns = Math.max(0, estimatedReturns);
+  const multiplier = totalInvested > 0 ? (totalValue / totalInvested).toFixed(2) : "—";
 
   return (
-    <section className="rounded-xl border p-5 sm:p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-      <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-        Results
-      </h2>
-      <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-        A quick summary of invested amount, returns, and total value.
+    <div>
+      <h2 className="text-sm font-semibold" style={{ color: "var(--text)" }}>Results</h2>
+      <p className="mt-0.5 text-xs" style={{ color: "var(--text-muted)" }}>
+        Invested · returns · total value
       </p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <StatCard
+      <div className="mt-5 space-y-3">
+        <StatRow
           label="Total invested"
           value={formatINR(totalInvested)}
-          tone="neutral"
+          sub="principal"
         />
-        <StatCard
+        <StatRow
           label="Estimated returns"
           value={formatINR(positiveReturns)}
-          tone="positive"
+          sub="earnings"
+          accent
         />
-        <StatCard
-          label="Total value"
-          value={formatINR(totalValue)}
-          tone="strong"
-        />
-      </div>
-    </section>
-  );
-}
 
-function StatCard({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: string;
-  tone: "neutral" | "positive" | "strong";
-}) {
-  const toneClass =
-    tone === "positive"
-      ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-100"
-      : tone === "strong"
-        ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950"
-        : "bg-zinc-50 text-zinc-950 dark:bg-white/5 dark:text-zinc-100";
-
-  return (
-    <div className="rounded-2xl border border-black/10 bg-white/60 p-4 shadow-sm transition hover:shadow-md dark:border-white/10 dark:bg-zinc-950/30">
-      <div className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-        {label}
-      </div>
-      <div
-        className={[
-          "mt-3 inline-flex w-full items-center justify-between rounded-xl px-3 py-3 text-base font-semibold tabular-nums transition",
-          toneClass,
-        ].join(" ")}
-      >
-        <span>{value}</span>
-        <span className="opacity-70">INR</span>
+        {/* Total value — prominent */}
+        <div className="rounded-xl p-4" style={{ background: "var(--accent)", color: "var(--accent-fg)" }}>
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-xs font-medium opacity-80">Total value</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight">
+                {formatINR(totalValue)}
+              </p>
+            </div>
+            <div className="rounded-lg px-2.5 py-1 text-xs font-semibold" style={{ background: "rgba(0,0,0,0.15)", color: "var(--accent-fg)" }}>
+              {multiplier}×
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
+function StatRow({ label, value, sub, accent }: { label: string; value: string; sub: string; accent?: boolean }) {
+  return (
+    <div
+      className="flex items-center justify-between rounded-lg px-4 py-3"
+      style={{ background: "var(--bg-subtle)", borderLeft: accent ? "3px solid #10b981" : "3px solid var(--border)" }}
+    >
+      <div>
+        <p className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>{label}</p>
+        <p className="text-[10px]" style={{ color: "var(--text-faint)" }}>{sub}</p>
+      </div>
+      <p className="text-base font-semibold tabular-nums" style={{ color: accent ? "#10b981" : "var(--text)" }}>
+        {value}
+      </p>
+    </div>
+  );
+}

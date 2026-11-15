@@ -8,8 +8,7 @@ import { useAuth } from "@clerk/nextjs";
 import { SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { calculateReturns } from "@/lib/finance";
-import { formatINR } from "@/lib/format";
-import { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 
 const DEFAULTS: InvestmentFormValues = {
   principal: "100000",
@@ -155,37 +154,57 @@ export default function Home() {
       {/* Calculator */}
       <section id="calculator" className="border-b px-5 py-14" style={{ borderColor: "var(--border)" }}>
         <div className="mx-auto max-w-5xl">
-          <div className="mb-8">
-            <h2 className="text-xl font-semibold" style={{ color: "var(--text)" }}>
-              Investment Returns Calculator
-            </h2>
-            <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>
-              Adjust inputs below — results update instantly.
-            </p>
-          </div>
 
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="space-y-5">
-              <InvestmentForm values={values} errors={errors} onChange={setValues} />
-              <div className="rounded-xl border p-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-                <p className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>
-                  ⚡ Educational estimate — markets fluctuate and actual returns will differ.
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Chip label="Format" value={formatINR(1234567)} />
-                  <Chip label="Validation" value={hasErrors ? "Fix inputs" : "All good"} tone={hasErrors ? "warn" : "ok"} />
+          {/* Single unified card */}
+          <div className="overflow-hidden rounded-2xl border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+
+            {/* Card header */}
+            <div className="flex items-center justify-between border-b px-6 py-4" style={{ borderColor: "var(--border)", background: "var(--bg-subtle)" }}>
+              <div>
+                <h2 className="text-sm font-semibold" style={{ color: "var(--text)" }}>Investment Returns Calculator</h2>
+                <p className="text-xs" style={{ color: "var(--text-muted)" }}>Results update as you type</p>
+              </div>
+              <span
+                className="rounded-full px-2.5 py-1 text-xs font-medium"
+                style={
+                  hasErrors
+                    ? { background: "#fef2f2", color: "#991b1b" }
+                    : { background: "var(--accent-subtle)", color: "var(--accent-muted)" }
+                }
+              >
+                {hasErrors ? "Fix inputs" : "✓ Ready"}
+              </span>
+            </div>
+
+            {/* Card body */}
+            <div className="grid divide-y lg:grid-cols-2 lg:divide-x lg:divide-y-0" style={{ "--tw-divide-opacity": 1, borderColor: "var(--border)" } as React.CSSProperties}>
+
+              {/* Left: inputs */}
+              <div className="p-6">
+                <InvestmentForm values={values} errors={errors} onChange={setValues} />
+              </div>
+
+              {/* Right: results + chart */}
+              <div className="divide-y p-6 space-y-5" style={{ borderColor: "var(--border)" }}>
+                <ResultsDisplay
+                  totalInvested={result.totalInvested}
+                  estimatedReturns={result.estimatedReturns}
+                  totalValue={result.totalValue}
+                />
+                <div className="pt-5">
+                  <ReturnsPieChart invested={result.totalInvested} returns={result.estimatedReturns} />
                 </div>
               </div>
             </div>
-            <div className="space-y-5">
-              <ResultsDisplay
-                totalInvested={result.totalInvested}
-                estimatedReturns={result.estimatedReturns}
-                totalValue={result.totalValue}
-              />
-              <ReturnsPieChart invested={result.totalInvested} returns={result.estimatedReturns} />
+
+            {/* Card footer */}
+            <div className="border-t px-6 py-3" style={{ borderColor: "var(--border)", background: "var(--bg-subtle)" }}>
+              <p className="text-xs" style={{ color: "var(--text-faint)" }}>
+                Educational estimate only · Uses A = P(1 + r/100)ᵗ · Not financial advice
+              </p>
             </div>
           </div>
+
         </div>
       </section>
 
@@ -269,17 +288,3 @@ function SkeletonCard() {
   );
 }
 
-function Chip({ label, value, tone = "neutral" }: { label: string; value: string; tone?: "neutral" | "ok" | "warn" }) {
-  const style =
-    tone === "ok"
-      ? { background: "#ecfdf5", color: "#065f46", border: "1px solid #a7f3d0" }
-      : tone === "warn"
-      ? { background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }
-      : { background: "var(--bg-subtle)", color: "var(--text-muted)", border: "1px solid var(--border)" };
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium" style={style}>
-      <span style={{ opacity: 0.7 }}>{label}:</span>
-      <span className="font-semibold">{value}</span>
-    </span>
-  );
-}
