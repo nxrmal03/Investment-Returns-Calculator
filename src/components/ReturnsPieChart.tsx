@@ -33,7 +33,7 @@ export function ReturnsPieChart({
   const hasAny = data.some((d) => d.value > 0);
 
   return (
-    <section className="rounded-2xl border border-black/5 bg-white/70 p-5 shadow-sm backdrop-blur transition dark:border-white/10 dark:bg-zinc-950/50 sm:p-6">
+    <section className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-5 shadow-sm transition sm:p-6">
       <div className="flex items-baseline justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">

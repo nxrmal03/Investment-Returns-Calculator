@@ -15,18 +15,50 @@ export async function GET(request: Request) {
   try {
     const key = getKey();
 
-    if (type === "calendar") {
-      const today = new Date();
-      const from = today.toISOString().split("T")[0];
-      const to = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
-        .toISOString()
-        .split("T")[0];
-      const res = await fetch(
-        `${FINNHUB_BASE}/calendar/economic?from=${from}&to=${to}&token=${key}`,
-        { next: { revalidate: 1800 } }
-      );
-      const data = await res.json();
-      return NextResponse.json(data);
+    if (type === "indian-market") {
+      const indexSymbols = [
+        { symbol: "^NSEI", name: "Nifty 50" },
+        { symbol: "^BSESN", name: "Sensex" },
+        { symbol: "^NSEBANK", name: "Bank Nifty" },
+        { symbol: "^CNXIT", name: "Nifty IT" },
+      ];
+      const stockSymbols = [
+        "RELIANCE.NS","TCS.NS","HDFCBANK.NS","INFY.NS","ICICIBANK.NS",
+        "HINDUNILVR.NS","ITC.NS","SBIN.NS","BHARTIARTL.NS","KOTAKBANK.NS",
+        "LT.NS","AXISBANK.NS","ASIANPAINT.NS","MARUTI.NS","TITAN.NS",
+      ];
+
+      async function fetchChart(symbol: string) {
+        const encoded = encodeURIComponent(symbol);
+        const res = await fetch(
+          `https://query2.finance.yahoo.com/v8/finance/chart/${encoded}?interval=1d&range=1d`,
+          { headers: { "User-Agent": "Mozilla/5.0" }, next: { revalidate: 60 } }
+        );
+        const data = await res.json();
+        const meta = data?.chart?.result?.[0]?.meta;
+        if (!meta) return null;
+        const prev = meta.chartPreviousClose ?? meta.previousClose ?? 0;
+        const price = meta.regularMarketPrice ?? 0;
+        const change = price - prev;
+        const changePct = prev ? (change / prev) * 100 : 0;
+        return {
+          symbol,
+          shortName: meta.shortName ?? meta.symbol ?? symbol,
+          regularMarketPrice: price,
+          regularMarketChange: change,
+          regularMarketChangePercent: changePct,
+        };
+      }
+
+      const [indicesResults, stockResults] = await Promise.all([
+        Promise.all(indexSymbols.map((s) => fetchChart(s.symbol).then((r) => r ? { ...r, shortName: s.name } : null))),
+        Promise.all(stockSymbols.map((s) => fetchChart(s))),
+      ]);
+
+      return NextResponse.json({
+        indices: indicesResults.filter(Boolean),
+        movers: stockResults.filter(Boolean),
+      });
     }
 
     if (type === "market-status") {

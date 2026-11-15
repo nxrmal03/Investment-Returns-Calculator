@@ -14,7 +14,7 @@ export function ResultsDisplay({
   const positiveReturns = Math.max(0, estimatedReturns);
 
   return (
-    <section className="rounded-2xl border border-black/5 bg-white/70 p-5 shadow-sm backdrop-blur transition dark:border-white/10 dark:bg-zinc-950/50 sm:p-6">
+    <section className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-5 shadow-sm transition sm:p-6">
       <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
         Results
       </h2>
