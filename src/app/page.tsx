@@ -177,7 +177,7 @@ export default function Home() {
             </div>
 
             {/* Card body */}
-            <div className="grid divide-y lg:grid-cols-2 lg:divide-x lg:divide-y-0" style={{ "--tw-divide-opacity": 1, borderColor: "var(--border)" } as React.CSSProperties}>
+            <div className="grid divide-y lg:grid-cols-2 lg:divide-y-0" style={{ "--tw-divide-opacity": 1, borderColor: "var(--border)" } as React.CSSProperties}>
 
               {/* Left: inputs */}
               <div className="p-6">
@@ -185,24 +185,18 @@ export default function Home() {
               </div>
 
               {/* Right: results + chart */}
-              <div className="divide-y p-6 space-y-5" style={{ borderColor: "var(--border)" }}>
+              <div className="p-6 space-y-5">
                 <ResultsDisplay
                   totalInvested={result.totalInvested}
                   estimatedReturns={result.estimatedReturns}
                   totalValue={result.totalValue}
                 />
-                <div className="pt-5">
+                <div>
                   <ReturnsPieChart invested={result.totalInvested} returns={result.estimatedReturns} />
                 </div>
               </div>
             </div>
 
-            {/* Card footer */}
-            <div className="border-t px-6 py-3" style={{ borderColor: "var(--border)", background: "var(--bg-subtle)" }}>
-              <p className="text-xs" style={{ color: "var(--text-faint)" }}>
-                Educational estimate only · Uses A = P(1 + r/100)ᵗ · Not financial advice
-              </p>
-            </div>
           </div>
 
         </div>
