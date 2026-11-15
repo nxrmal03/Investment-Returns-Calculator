@@ -61,69 +61,63 @@ export function CapitalSlotPlanner() {
   [targetAmt, riskAmt, capital]);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
+    <div className="mx-auto max-w-5xl space-y-6 px-5 py-8">
 
-      {/* Header */}
-      <div>
-        <h1 className="font-mono text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-          Capital Slot Planner
-        </h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          10-slot equal allocation · {riskPct}% risk per slot · {targetPct}% target per trade · R:R 1:{(targetPct / riskPct).toFixed(1)}
-        </p>
-      </div>
-
-      {/* Capital input */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      {/* Capital input card */}
+      <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
         <div className="flex flex-wrap items-end gap-6">
           <div className="space-y-2">
-            <label className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400">
+            <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
               Total Capital
             </label>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xl font-semibold text-zinc-400">₹</span>
+            <div className="flex items-center gap-2 rounded-xl border px-3 py-2" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
+              <span className="text-lg font-semibold" style={{ color: "var(--text-faint)" }}>₹</span>
               <input
                 type="number"
                 value={raw}
                 onChange={e => handleInput(e.target.value)}
-                className="w-48 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xl font-semibold text-zinc-900 outline-none transition focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                className="w-44 bg-transparent text-xl font-semibold outline-none"
+                style={{ color: "var(--text)" }}
               />
             </div>
           </div>
+
           <div className="space-y-2">
-            <label className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400">
+            <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
               Risk %
             </label>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 rounded-xl border px-3 py-2" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
               <input
                 type="number"
-                min={1}
-                max={100}
+                min={1} max={100}
                 value={riskPct}
                 onChange={e => setRiskPct(Math.min(100, Math.max(0, Number(e.target.value))))}
-                className="w-20 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xl font-semibold text-red-500 outline-none transition focus:border-red-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-red-400"
+                className="w-16 bg-transparent text-xl font-semibold outline-none"
+                style={{ color: "#ef4444" }}
               />
-              <span className="font-mono text-xl font-semibold text-zinc-400">%</span>
+              <span className="text-lg font-semibold" style={{ color: "var(--text-faint)" }}>%</span>
             </div>
           </div>
+
           <div className="space-y-2">
-            <label className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400">
+            <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
               Target %
             </label>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 rounded-xl border px-3 py-2" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
               <input
                 type="number"
-                min={1}
-                max={1000}
+                min={1} max={1000}
                 value={targetPct}
                 onChange={e => setTargetPct(Math.max(0, Number(e.target.value)))}
-                className="w-20 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xl font-semibold text-emerald-500 outline-none transition focus:border-emerald-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-emerald-400"
+                className="w-16 bg-transparent text-xl font-semibold outline-none"
+                style={{ color: "#10b981" }}
               />
-              <span className="font-mono text-xl font-semibold text-zinc-400">%</span>
+              <span className="text-lg font-semibold" style={{ color: "var(--text-faint)" }}>%</span>
             </div>
           </div>
+
           <div className="space-y-2">
-            <div className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400">
+            <div className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
               Quick Set
             </div>
             <div className="flex flex-wrap gap-2">
@@ -131,7 +125,8 @@ export function CapitalSlotPlanner() {
                 <button
                   key={q.label}
                   onClick={() => { setCapital(q.value); setRaw(String(q.value)); }}
-                  className="rounded-full border border-zinc-200 px-3 py-1 font-mono text-xs text-zinc-500 transition hover:border-blue-500 hover:text-blue-500 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-blue-400 dark:hover:text-blue-400"
+                  className="rounded-full border px-3 py-1 text-xs font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  style={{ borderColor: "var(--border)", color: "var(--text-muted)", background: "var(--bg-subtle)" }}
                 >
                   {q.label}
                 </button>
@@ -144,14 +139,14 @@ export function CapitalSlotPlanner() {
       {/* Summary tiles */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: "Total Capital",   value: fmtINR(capital),   color: "text-blue-500" },
-          { label: "Per Slot",        value: fmtINR(perSlot),   color: "text-zinc-900 dark:text-zinc-100" },
-          { label: "Max Risk / Slot", value: fmtINR(riskAmt),   color: "text-red-500" },
-          { label: "Target / Slot",   value: fmtINR(targetAmt), color: "text-emerald-500" },
+          { label: "Total Capital",   value: fmtINR(capital),   accent: "var(--accent)" },
+          { label: "Per Slot",        value: fmtINR(perSlot),   accent: "var(--text)" },
+          { label: "Max Risk / Slot", value: fmtINR(riskAmt),   accent: "#ef4444" },
+          { label: "Target / Slot",   value: fmtINR(targetAmt), accent: "#10b981" },
         ].map(t => (
-          <div key={t.label} className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400">{t.label}</div>
-            <div className={`mt-1 font-mono text-lg font-bold ${t.color}`}>{t.value}</div>
+          <div key={t.label} className="rounded-xl border p-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>{t.label}</div>
+            <div className="mt-1 text-lg font-bold tabular-nums" style={{ color: t.accent }}>{t.value}</div>
           </div>
         ))}
       </div>
@@ -159,39 +154,39 @@ export function CapitalSlotPlanner() {
       {/* Slots grid */}
       <div>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400">10 Trade Slots</h2>
-          <div className="flex gap-4 text-xs text-zinc-400">
-            <span className="flex items-center gap-1"><span className="inline-block h-2 w-2 rounded-full bg-red-500" />Risk {riskPct}%</span>
-            <span className="flex items-center gap-1"><span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />Target {targetPct}%</span>
+          <h2 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>10 Trade Slots</h2>
+          <div className="flex gap-4 text-xs" style={{ color: "var(--text-faint)" }}>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full bg-red-500" />Risk {riskPct}%</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full" style={{ background: "#10b981" }} />Target {targetPct}%</span>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {Array.from({ length: SLOTS }, (_, i) => (
-            <div key={i} className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 transition hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-900">
+            <div key={i} className="rounded-xl border p-4 transition hover:border-[var(--accent)]" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between">
-                <span className="rounded bg-blue-500/10 px-2 py-0.5 font-mono text-xs font-bold text-blue-500">
+                <span className="rounded px-2 py-0.5 text-xs font-bold" style={{ background: "var(--accent-subtle)", color: "var(--accent)" }}>
                   S-{String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-xs text-zinc-400">1/10</span>
+                <span className="text-xs" style={{ color: "var(--text-faint)" }}>1/10</span>
               </div>
-              <div className="mt-3 font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">{fmtFull(perSlot)}</div>
-              <div className="my-3 h-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
+              <div className="mt-3 text-sm font-bold tabular-nums" style={{ color: "var(--text)" }}>{fmtFull(perSlot)}</div>
+              <div className="my-3 h-1 overflow-hidden rounded-full" style={{ background: "var(--border)" }}>
                 <div className="flex h-full gap-px">
-                  <div className="h-full flex-[9] rounded-l-full bg-blue-400/40" />
+                  <div className="h-full flex-[9] rounded-l-full" style={{ background: "var(--accent)", opacity: 0.3 }} />
                   <div className="h-full flex-[1] rounded-r-full bg-red-500" />
                 </div>
               </div>
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-zinc-400">Risk</span>
-                  <span className="font-mono font-semibold text-red-500">{fmtFull(riskAmt)}</span>
+                  <span style={{ color: "var(--text-faint)" }}>Risk</span>
+                  <span className="font-semibold tabular-nums text-red-500">{fmtFull(riskAmt)}</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-zinc-400">Target</span>
-                  <span className="font-mono font-semibold text-emerald-500">{fmtFull(targetAmt)}</span>
+                  <span style={{ color: "var(--text-faint)" }}>Target</span>
+                  <span className="font-semibold tabular-nums" style={{ color: "#10b981" }}>{fmtFull(targetAmt)}</span>
                 </div>
               </div>
-              <div className="mt-3 rounded bg-emerald-500/10 py-1 text-center font-mono text-xs font-semibold text-emerald-500">
+              <div className="mt-3 rounded py-1 text-center text-xs font-semibold" style={{ background: "var(--accent-subtle)", color: "var(--accent-muted)" }}>
                 R:R = 1 : {(targetPct / riskPct).toFixed(1)}
               </div>
             </div>
@@ -199,38 +194,38 @@ export function CapitalSlotPlanner() {
         </div>
       </div>
 
-      <hr className="border-zinc-200 dark:border-zinc-800" />
+      <div className="border-t" style={{ borderColor: "var(--border)" }} />
 
       {/* Scenario section */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400">
+          <h2 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
             Profit Scenarios — All 10 Trades
           </h2>
-          <span className="rounded-full bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-500">
+          <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "rgba(16,185,129,0.1)", color: "#10b981" }}>
             Best case: {fmtINR(maxProfit)}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-5 py-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <div>
-            <div className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400">Total Profit if ALL 10 Win</div>
-            <div className="text-xs text-zinc-400">10 × (per slot × 50% target)</div>
+            <div className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>Total Profit if ALL 10 Win</div>
+            <div className="text-xs mt-0.5" style={{ color: "var(--text-faint)" }}>10 × (per slot × {targetPct}% target)</div>
           </div>
-          <div className="font-mono text-2xl font-bold text-emerald-500">{fmtFull(maxProfit)}</div>
+          <div className="text-2xl font-bold tabular-nums" style={{ color: "#10b981" }}>{fmtFull(maxProfit)}</div>
         </div>
 
-        <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-          <span>✦</span>
-          <span>Minimum wins needed to be profitable: <strong className="text-emerald-500">{minWins} wins out of 10</strong></span>
+        <div className="flex items-center gap-2 rounded-lg border px-4 py-3 text-xs" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)", color: "var(--text-muted)" }}>
+          <span style={{ color: "var(--accent)" }}>✦</span>
+          <span>Minimum wins needed to be profitable: <strong style={{ color: "#10b981" }}>{minWins} wins out of 10</strong></span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
-          <table className="w-full border-collapse font-mono text-sm">
+        <div className="overflow-x-auto rounded-xl border" style={{ borderColor: "var(--border)" }}>
+          <table className="w-full border-collapse text-sm">
             <thead>
-              <tr className="border-b-2 border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+              <tr className="border-b" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
                 {["Outcome", "Gross Profit", "Gross Loss", "Net P&L", "P&L %", "Return %"].map(h => (
-                  <th key={h} className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-widest text-zinc-400 first:text-left">
+                  <th key={h} className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-widest first:text-left" style={{ color: "var(--text-muted)" }}>
                     {h}
                   </th>
                 ))}
@@ -241,41 +236,41 @@ export function CapitalSlotPlanner() {
                 const isMinProfit = wins === minWins;
                 const isAllWin   = wins === SLOTS;
                 const isAllLoss  = wins === 0;
-                const netColor   = net >= 0 ? "text-emerald-500" : "text-red-500";
+                const netColor   = net >= 0 ? "#10b981" : "#ef4444";
                 const barPct     = Math.min(Math.abs(pct) / 50 * 100, 100);
                 const pctStr     = (net >= 0 ? "+" : "") + pct.toFixed(1) + "%";
-                const rowBg      = isAllWin || isMinProfit ? "bg-emerald-500/5" : isAllLoss ? "bg-red-500/5" : "";
+                const rowBg      = isAllWin || isMinProfit ? "rgba(16,185,129,0.04)" : isAllLoss ? "rgba(239,68,68,0.04)" : "transparent";
 
                 return (
-                  <tr key={wins} className={`border-b border-zinc-100 transition hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800/50 ${rowBg}`}>
+                  <tr key={wins} className="border-b transition" style={{ borderColor: "var(--border)", background: rowBg }}>
                     <td className="px-4 py-3 text-left">
                       <span className="flex items-center gap-2">
                         <span>
-                          <span className="font-bold text-emerald-500">{wins}W</span>
+                          <span className="font-bold" style={{ color: "#10b981" }}>{wins}W</span>
                           {" / "}
                           <span className="font-bold text-red-500">{losses}L</span>
                         </span>
-                        {isAllWin    && <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-xs font-bold text-emerald-500">Best</span>}
-                        {isMinProfit && !isAllWin && <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-xs font-bold text-emerald-500">Min Profit</span>}
-                        {isAllLoss   && <span className="rounded bg-red-500/15 px-1.5 py-0.5 text-xs font-bold text-red-500">Worst</span>}
+                        {isAllWin    && <span className="rounded px-1.5 py-0.5 text-xs font-bold" style={{ background: "rgba(16,185,129,0.12)", color: "#10b981" }}>Best</span>}
+                        {isMinProfit && !isAllWin && <span className="rounded px-1.5 py-0.5 text-xs font-bold" style={{ background: "rgba(16,185,129,0.12)", color: "#10b981" }}>Min Profit</span>}
+                        {isAllLoss   && <span className="rounded px-1.5 py-0.5 text-xs font-bold" style={{ background: "rgba(239,68,68,0.12)", color: "#ef4444" }}>Worst</span>}
                       </span>
                     </td>
-                    <td className={`px-4 py-3 text-right ${wins > 0 ? "text-emerald-500" : "text-zinc-400"}`}>
+                    <td className="px-4 py-3 text-right tabular-nums" style={{ color: wins > 0 ? "#10b981" : "var(--text-faint)" }}>
                       {wins > 0 ? "+" + fmtFull(profit) : "—"}
                     </td>
-                    <td className={`px-4 py-3 text-right ${losses > 0 ? "text-red-500" : "text-zinc-400"}`}>
+                    <td className="px-4 py-3 text-right tabular-nums" style={{ color: losses > 0 ? "#ef4444" : "var(--text-faint)" }}>
                       {losses > 0 ? "−" + fmtFull(loss) : "—"}
                     </td>
-                    <td className={`px-4 py-3 text-right font-bold ${netColor}`}>
+                    <td className="px-4 py-3 text-right font-bold tabular-nums" style={{ color: netColor }}>
                       {net >= 0 ? "+" : "−"}{fmtFull(Math.abs(net))}
                     </td>
-                    <td className={`px-4 py-3 text-right font-bold ${netColor}`}>{pctStr}</td>
+                    <td className="px-4 py-3 text-right font-bold tabular-nums" style={{ color: netColor }}>{pctStr}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <div className="h-1.5 w-14 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
-                          <div className="h-full rounded-full" style={{ width: `${barPct}%`, background: net >= 0 ? "rgb(16 185 129)" : "rgb(239 68 68)" }} />
+                        <div className="h-1.5 w-14 overflow-hidden rounded-full" style={{ background: "var(--border)" }}>
+                          <div className="h-full rounded-full" style={{ width: `${barPct}%`, background: netColor }} />
                         </div>
-                        <span className={`min-w-[44px] text-xs font-semibold ${netColor}`}>{pctStr}</span>
+                        <span className="min-w-[44px] text-xs font-semibold tabular-nums" style={{ color: netColor }}>{pctStr}</span>
                       </div>
                     </td>
                   </tr>
@@ -286,9 +281,9 @@ export function CapitalSlotPlanner() {
         </div>
       </div>
 
-      <hr className="border-zinc-200 dark:border-zinc-800" />
+      <div className="border-t" style={{ borderColor: "var(--border)" }} />
 
-      <div className="rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-3 text-xs text-yellow-700 dark:border-yellow-900/40 dark:bg-yellow-900/10 dark:text-yellow-400">
+      <div className="rounded-lg border px-4 py-3 text-xs" style={{ background: "var(--accent-subtle)", borderColor: "var(--border)", color: "var(--accent-muted)" }}>
         ⚠ Risk is set at <strong>{riskPct}%</strong> of each slot&apos;s capital. The reward-to-risk ratio is{" "}
         <strong>{(targetPct / riskPct).toFixed(1)}:1</strong> — for every rupee risked, the target is {(targetPct / riskPct).toFixed(1)}x. For educational and planning purposes only.
       </div>
