@@ -26,7 +26,7 @@ export function Stars() {
   );
 }
 
-const CONFETTI = ["#6366f1", "#d946ef", "#7de3f4", "#ffd166", "#ff9bb0"];
+const CONFETTI = ["var(--c1)", "var(--c3)", "#7de3f4", "#ffd166", "#ff9bb0"];
 
 /** One burst of confetti from the middle of its parent. Change its `key` to fire again. */
 export function Burst({ pieces = 36 }: { pieces?: number }) {
@@ -58,10 +58,10 @@ export function Rocket({ flying }: { flying: boolean }) {
   return (
     <svg width="84" height="44" viewBox="0 0 84 44" aria-hidden="true">
       <path className={flying ? "flame" : undefined} d={flying ? "M24 14 0 22l24 8Z" : "M24 16 12 22l12 6Z"} fill="#ffd166" />
-      <path d="M34 13 22 3h14l12 9ZM34 31 22 41h14l12-9Z" fill="#6366f1" />
+      <path d="M34 13 22 3h14l12 9ZM34 31 22 41h14l12-9Z" fill="var(--c1)" />
       <path d="M22 13h30c14 0 24 5 30 9-6 4-16 9-30 9H22c3-6 3-12 0-18Z" fill="#ffffff" />
-      <path d="M62 14.200c9 1.800 15 4.800 20 7.800-5 3-11 6-20 7.800 2.500-5 2.500-10.600 0-15.600Z" fill="#d946ef" />
-      <circle cx="46" cy="22" r="8" fill="#1e0b3b" />
+      <path d="M62 14.200c9 1.800 15 4.800 20 7.800-5 3-11 6-20 7.800 2.500-5 2.500-10.600 0-15.600Z" fill="var(--c3)" />
+      <circle cx="46" cy="22" r="8" fill="var(--deep)" />
       <circle cx="43.500" cy="20.500" r="1.600" fill="#7de3f4" />
       <circle cx="49" cy="20.500" r="1.600" fill="#7de3f4" />
       <path d="M43 24.500c1.500 2 5 2 6.500 0" fill="none" stroke="#7de3f4" strokeWidth="1.600" strokeLinecap="round" />

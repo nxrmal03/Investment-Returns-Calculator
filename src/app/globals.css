@@ -2,49 +2,71 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The palette. Everything else on the page is mixed from these. */
 :root {
+  /* Light source: the curve, winning cells and the slider */
+  --c1: #6366f1;
+  --c2: #8b5cf6;
+  --c3: #d946ef;
+  --crest: #f5d0fe;
+  --on-glow: #ffffff;
+  /* Buttons: darker, so white text stays readable */
+  --b1: #4f46e5;
+  --b2: #7c3aed;
+  --b3: #a21caf;
+  /* Money put in */
+  --i1: #312e81;
+  --i2: #5b21b6;
+  --deep: #1e0b3b;
+
   color-scheme: light;
   --void: #ece5fb;
-  --aurora-1: rgb(139 92 246 / 0.34);
-  --aurora-2: rgb(217 70 239 / 0.22);
-  --ink: #1e0b3b;
+  --ink: var(--deep);
   --ink-soft: #55427a;
   --growth: #7e22ce;
   --gain: #0b6478;
   --loss: #ad1f46;
-  --glass: rgb(255 255 255 / 0.58);
-  --glass-solid: #f8f5ff;
-  --glass-edge: rgb(255 255 255 / 0.85);
-  --glass-edge-top: #ffffff;
-  --glass-shadow: 0 24px 48px -12px rgb(76 29 149 / 0.24);
-  --well: rgb(255 255 255 / 0.72);
-  --line: rgb(76 29 149 / 0.16);
-  --line-strong: rgb(76 29 149 / 0.52);
-  --highlight: rgb(139 92 246 / 0.16);
-  --ring: #7c3aed;
-  --star: #a78bfa;
 }
 
 .dark {
   color-scheme: dark;
   --void: #0f0518;
-  --aurora-1: rgb(99 102 241 / 0.3);
-  --aurora-2: rgb(168 85 247 / 0.26);
   --ink: #fbf8ff;
   --ink-soft: #c9bce3;
   --growth: #d8b4fe;
   --gain: #7de3f4;
   --loss: #ff9bb0;
-  --glass: rgb(138 92 246 / 0.14);
-  --glass-solid: #21103a;
-  --glass-edge: rgb(216 180 254 / 0.18);
+}
+
+:root {
+  --aurora-1: color-mix(in srgb, var(--c2) 34%, transparent);
+  --aurora-2: color-mix(in srgb, var(--c3) 22%, transparent);
+  --glass: rgb(255 255 255 / 0.58);
+  --glass-solid: color-mix(in srgb, var(--void) 35%, white);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --glass-edge-top: #ffffff;
+  --glass-shadow: 0 24px 48px -12px color-mix(in srgb, var(--i2) 26%, transparent);
+  --well: rgb(255 255 255 / 0.72);
+  --line: color-mix(in srgb, var(--i2) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--i2) 55%, transparent);
+  --highlight: color-mix(in srgb, var(--c2) 18%, transparent);
+  --ring: var(--b2);
+  --star: var(--c2);
+}
+
+.dark {
+  --aurora-1: color-mix(in srgb, var(--c1) 30%, transparent);
+  --aurora-2: color-mix(in srgb, var(--c2) 26%, transparent);
+  --glass: color-mix(in srgb, var(--c2) 14%, transparent);
+  --glass-solid: color-mix(in srgb, var(--c2) 14%, var(--void));
+  --glass-edge: color-mix(in srgb, var(--growth) 20%, transparent);
   --glass-edge-top: rgb(255 255 255 / 0.36);
-  --glass-shadow: 0 24px 48px -12px rgb(5 0 15 / 0.6);
-  --well: rgb(15 5 24 / 0.55);
-  --line: rgb(216 180 254 / 0.16);
-  --line-strong: rgb(216 180 254 / 0.48);
-  --highlight: rgb(168 85 247 / 0.24);
-  --ring: #d8b4fe;
+  --glass-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.6);
+  --well: color-mix(in srgb, var(--void) 58%, transparent);
+  --line: color-mix(in srgb, var(--growth) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--growth) 50%, transparent);
+  --highlight: color-mix(in srgb, var(--c2) 26%, transparent);
+  --ring: var(--growth);
   --star: #ffffff;
 }
 
@@ -116,9 +138,9 @@ body::before {
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed 50%, #a21caf);
+    background: linear-gradient(135deg, var(--b1), var(--b2) 50%, var(--b3));
     color: #ffffff;
-    box-shadow: 0 8px 20px -6px rgb(124 58 237 / 0.55);
+    box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--b2) 55%, transparent);
     transition: filter 0.15s, transform 0.1s;
   }
   .btn-primary:hover {
@@ -138,7 +160,7 @@ body::before {
   .range::-webkit-slider-runnable-track {
     height: 8px;
     border-radius: 4px;
-    background: linear-gradient(90deg, #6366f1, #d946ef) 0 / var(--fill, 0%) 100% no-repeat, var(--line-strong);
+    background: linear-gradient(90deg, var(--c1), var(--c3)) 0 / var(--fill, 0%) 100% no-repeat, var(--line-strong);
   }
   .range::-moz-range-track {
     height: 8px;
@@ -148,7 +170,7 @@ body::before {
   .range::-moz-range-progress {
     height: 8px;
     border-radius: 4px;
-    background: linear-gradient(90deg, #6366f1, #d946ef);
+    background: linear-gradient(90deg, var(--c1), var(--c3));
   }
   .range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -157,16 +179,16 @@ body::before {
     margin-top: -10px;
     border-radius: 50%;
     background: #ffffff;
-    border: 6px solid #8b5cf6;
-    box-shadow: 0 0 18px rgb(139 92 246 / 0.7);
+    border: 6px solid var(--c2);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--c2) 70%, transparent);
   }
   .range::-moz-range-thumb {
     width: 16px;
     height: 16px;
     border-radius: 50%;
     background: #ffffff;
-    border: 6px solid #8b5cf6;
-    box-shadow: 0 0 18px rgb(139 92 246 / 0.7);
+    border: 6px solid var(--c2);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--c2) 70%, transparent);
   }
 
   /* Overshoots a little, so it lands with a bounce. */

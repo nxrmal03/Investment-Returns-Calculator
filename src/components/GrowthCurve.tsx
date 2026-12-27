@@ -13,9 +13,9 @@ const PARKED = 0.93;
 const FLIGHT_MS = 1900;
 const MULTIPLES = [2, 3, 5, 10, 25, 50, 100, 500, 1000];
 const PLANETS = [
-  "from-[#7de3f4] to-[#6366f1]",
+  "from-[#7de3f4] to-[#60a5fa]",
   "from-[#ffd166] to-[#f472b6]",
-  "from-[#f5d0fe] to-[#a21caf]",
+  "from-(--crest) to-(--c3)",
 ];
 
 function yearTicks(years: number) {
@@ -168,18 +168,18 @@ export function GrowthCurve({
         >
           <defs>
             <linearGradient id={`${id}-growth`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#6366f1" />
-              <stop offset="0.55" stopColor="#8b5cf6" />
-              <stop offset="1" stopColor="#d946ef" />
+              <stop offset="0" stopColor="var(--c1)" />
+              <stop offset="0.55" stopColor="var(--c2)" />
+              <stop offset="1" stopColor="var(--c3)" />
             </linearGradient>
             <linearGradient id={`${id}-invested`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#312e81" />
-              <stop offset="1" stopColor="#5b21b6" />
+              <stop offset="0" stopColor="var(--i1)" />
+              <stop offset="1" stopColor="var(--i2)" />
             </linearGradient>
           </defs>
           <path d={`M0 ${H} L${value} L${W} ${H} Z`} fill={`url(#${id}-growth)`} />
           <path d={`M0 ${H} L${invested} L${W} ${H} Z`} fill={`url(#${id}-invested)`} />
-          <path d={`M${value}`} fill="none" stroke="#f5d0fe" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+          <path d={`M${value}`} fill="none" stroke="var(--crest)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
         </svg>
 
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -193,7 +193,7 @@ export function GrowthCurve({
               >
                 <div className="float" style={{ animationDelay: `${i * -1.1}s` }}>
                 <span
-                  className={`font-wide bouncy flex size-12 items-center justify-center rounded-full bg-linear-to-br text-[#1e0b3b] transition-transform ${
+                  className={`font-wide bouncy flex size-12 items-center justify-center rounded-full bg-linear-to-br text-(--deep) transition-transform ${
                     p.multiple >= 100 ? "text-xs" : "text-base"
                   } ${PLANETS[i]} ${passed ? "scale-100" : "scale-50"}`}
                 >
@@ -206,16 +206,16 @@ export function GrowthCurve({
 
           {(flying || reading) && (
             <div
-              className="absolute bottom-4 rounded-[14px] bg-[#1e0b3b] px-4 py-2.5 whitespace-nowrap text-white"
+              className="absolute bottom-4 rounded-[14px] bg-(--deep) px-4 py-2.5 whitespace-nowrap text-white"
               style={
                 progress > 0.5
                   ? { right: `calc(${(1 - progress) * 100}% + 12px)` }
                   : { left: `calc(${progress * 100}% + 12px)` }
               }
             >
-              <div className="text-[#d9cdf0]">After {(years * progress).toFixed(1)} years</div>
+              <div className="text-white/80">After {(years * progress).toFixed(1)} years</div>
               <div className="text-lg font-semibold tabular-nums">{formatINR(at.totalValue)}</div>
-              <div className="text-[#d9cdf0] tabular-nums">{formatINR(at.totalInvested)} invested</div>
+              <div className="text-white/80 tabular-nums">{formatINR(at.totalInvested)} invested</div>
             </div>
           )}
           {reading && <div className="absolute inset-y-0 w-px bg-ink" style={{ left: `${progress * 100}%` }} />}
@@ -238,7 +238,7 @@ export function GrowthCurve({
             setReading(false);
             launch();
           }}
-          className="absolute bottom-4 left-5 h-11 rounded-full bg-white px-5 font-semibold text-[#4c1d95] transition-transform hover:scale-105 active:scale-95"
+          className="absolute bottom-4 left-5 h-11 rounded-full bg-white px-5 font-semibold text-(--b1) transition-transform hover:scale-105 active:scale-95"
         >
           Launch again
         </button>

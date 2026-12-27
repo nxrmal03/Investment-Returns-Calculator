@@ -161,7 +161,7 @@ export function CapitalSlotPlanner() {
                 style={{ animationDelay: `${i * 70}ms` }}
                 className={`bouncy fill-up absolute inset-x-1.5 bottom-1.5 flex justify-center rounded-[16px] px-2 pt-4 transition-[height] group-hover:brightness-110 ${
                   isWin
-                    ? "h-[calc(100%-12px)] bg-linear-to-t from-[#6366f1] via-[#8b5cf6] to-[#d946ef] text-white shadow-[0_0_28px_rgb(168_85_247/0.55)]"
+                    ? "h-[calc(100%-12px)] bg-linear-to-t from-(--c1) via-(--c2) to-(--c3) text-(--on-glow) shadow-[0_0_28px_color-mix(in_srgb,var(--c2)_55%,transparent)]"
                     : "h-[42%] bg-[#ff9bb0] text-[#5b0f27]"
                 }`}
               >

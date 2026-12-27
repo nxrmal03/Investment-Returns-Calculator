@@ -47,8 +47,8 @@ export function ResultsDisplay({
         </span>
       </p>
       <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-3 text-lg">
-        <Figure label="You invest" value={formatINR(shownInvested)} swatch="bg-[#4c1d95] dark:bg-[#5b21b6]" />
-        <Figure label="Estimated returns" value={formatINR(shownReturns)} className="text-growth" swatch="bg-linear-to-r from-[#8b5cf6] to-[#d946ef]" />
+        <Figure label="You invest" value={formatINR(shownInvested)} swatch="bg-(--i2)" />
+        <Figure label="Estimated returns" value={formatINR(shownReturns)} className="text-growth" swatch="bg-linear-to-r from-(--c2) to-(--c3)" />
         {multiplier !== null && <Figure label="Your money grows" value={`${multiplier.toFixed(2)}×`} />}
       </dl>
       {multiplier !== null && (
