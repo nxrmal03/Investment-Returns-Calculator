@@ -1,293 +1,222 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { Burst, Face } from "@/components/Fun";
+import { Field } from "@/components/Field";
+import { formatINR } from "@/lib/format";
+import { useTween } from "@/lib/useTween";
+import { useEffect, useRef, useState } from "react";
 
 const SLOTS = 10;
 
-function fmtINR(n: number): string {
-  if (n >= 10_000_000) return "₹" + (n / 10_000_000).toFixed(2) + " Cr";
-  if (n >= 100_000)    return "₹" + (n / 100_000).toFixed(2) + " L";
-  if (n >= 1_000)      return "₹" + (n / 1_000).toFixed(1) + " K";
-  return "₹" + Math.round(n).toLocaleString("en-IN");
-}
-
-function fmtFull(n: number): string {
-  return "₹" + Math.round(n).toLocaleString("en-IN");
-}
-
 const QUICK_SETS = [
-  { label: "1L",   value: 100_000 },
-  { label: "5L",   value: 500_000 },
-  { label: "10L",  value: 1_000_000 },
-  { label: "25L",  value: 2_500_000 },
-  { label: "50L",  value: 5_000_000 },
+  { label: "1L", value: 100_000 },
+  { label: "5L", value: 500_000 },
+  { label: "10L", value: 1_000_000 },
+  { label: "25L", value: 2_500_000 },
+  { label: "50L", value: 5_000_000 },
   { label: "1 Cr", value: 10_000_000 },
 ];
 
+function parse(input: string) {
+  const n = parseFloat(input.replace(/,/g, ""));
+  return Number.isFinite(n) ? Math.max(0, n) : 0;
+}
+
+function signed(value: number, text: string) {
+  return (value >= 0 ? "+" : "−") + text;
+}
+
 export function CapitalSlotPlanner() {
-  const [capital, setCapital] = useState(1_000_000);
-  const [raw, setRaw] = useState("1000000");
-  const [riskPct, setRiskPct] = useState(10);
-  const [targetPct, setTargetPct] = useState(50);
+  const [capitalText, setCapitalText] = useState("1000000");
+  const [riskText, setRiskText] = useState("10");
+  const [targetText, setTargetText] = useState("50");
+  const [won, setWon] = useState<boolean[]>(() => Array.from({ length: SLOTS }, (_, i) => i < SLOTS / 2));
 
-  const perSlot   = capital / SLOTS;
-  const riskAmt   = perSlot * (riskPct / 100);
-  const targetAmt = perSlot * (targetPct / 100);
-  const maxProfit = targetAmt * SLOTS;
+  const [rolling, setRolling] = useState(false);
+  const [rolls, setRolls] = useState(0);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const minWins = useMemo(() => {
-    for (let w = 0; w <= SLOTS; w++) {
-      if (w * targetAmt - (SLOTS - w) * riskAmt > 0) return w;
-    }
-    return SLOTS;
-  }, [targetAmt, riskAmt]);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  function handleInput(val: string) {
-    setRaw(val);
-    const n = parseFloat(val.replace(/,/g, "")) || 0;
-    setCapital(n);
+  /** Settles the slots one at a time, each with an even chance of a win. */
+  function surprise() {
+    const outcome = Array.from({ length: SLOTS }, () => Math.random() < 0.5);
+    setRolling(true);
+    const settle = (i: number) => {
+      setWon((now) => now.map((w, j) => (j <= i ? outcome[j] : j === i + 1 ? !w : w)));
+      if (i < SLOTS - 1) {
+        timer.current = setTimeout(() => settle(i + 1), 170);
+      } else {
+        setRolling(false);
+        setRolls((n) => n + 1);
+      }
+    };
+    settle(0);
   }
 
-  const scenarios = useMemo(() =>
-    Array.from({ length: SLOTS + 1 }, (_, i) => {
-      const wins   = SLOTS - i;
-      const losses = i;
-      const profit = wins * targetAmt;
-      const loss   = losses * riskAmt;
-      const net    = profit - loss;
-      const pct    = capital > 0 ? (net / capital) * 100 : 0;
-      return { wins, losses, profit, loss, net, pct };
-    }),
-  [targetAmt, riskAmt, capital]);
+  const capital = parse(capitalText);
+  const riskPct = Math.min(100, parse(riskText));
+  const targetPct = parse(targetText);
+
+  const perSlot = capital / SLOTS;
+  const riskAmt = perSlot * (riskPct / 100);
+  const targetAmt = perSlot * (targetPct / 100);
+
+  const scenarios = Array.from({ length: SLOTS + 1 }, (_, losses) => {
+    const wins = SLOTS - losses;
+    const profit = wins * targetAmt;
+    const loss = losses * riskAmt;
+    const net = profit - loss;
+    return { wins, losses, profit, loss, net, pct: capital > 0 ? (net / capital) * 100 : 0 };
+  });
+
+  const wins = won.filter(Boolean).length;
+  const current = scenarios[SLOTS - wins];
+  const [shownNet] = useTween([current.net], 400);
+  const minWins = scenarios.findLast((s) => s.net > 0)?.wins;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-5 py-8">
-
-      {/* Capital input card */}
-      <div className="rounded-2xl border p-6" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-        <div className="flex flex-wrap items-end gap-6">
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
-              Total Capital
-            </label>
-            <div className="flex items-center gap-2 rounded-xl border px-3 py-2" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
-              <span className="text-lg font-semibold" style={{ color: "var(--text-faint)" }}>₹</span>
-              <input
-                type="number"
-                value={raw}
-                onChange={e => handleInput(e.target.value)}
-                className="w-44 bg-transparent text-xl font-semibold outline-none"
-                style={{ color: "var(--text)" }}
-              />
-            </div>
+    <>
+      <div className="mt-8 grid gap-8 lg:grid-cols-[380px_1fr] lg:gap-14">
+        <div className="glass flex flex-col gap-5 rounded-[28px] p-5 sm:p-7">
+          <Field label="Total capital" prefix="₹" value={capitalText} onChange={setCapitalText} />
+          <div role="group" aria-label="Quick amounts" className="grid grid-cols-3 gap-2">
+            {QUICK_SETS.map((q) => (
+              <button
+                key={q.label}
+                type="button"
+                aria-pressed={capital === q.value}
+                onClick={() => setCapitalText(String(q.value))}
+                className={`h-11 rounded-full border font-medium transition-colors ${
+                  capital === q.value
+                    ? "border-line-strong bg-highlight text-ink"
+                    : "border-line text-soft hover:border-line-strong hover:text-ink"
+                }`}
+              >
+                {q.label}
+              </button>
+            ))}
           </div>
-
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
-              Risk %
-            </label>
-            <div className="flex items-center gap-2 rounded-xl border px-3 py-2" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
-              <input
-                type="number"
-                min={1} max={100}
-                value={riskPct}
-                onChange={e => setRiskPct(Math.min(100, Math.max(0, Number(e.target.value))))}
-                className="w-16 bg-transparent text-xl font-semibold outline-none"
-                style={{ color: "#ef4444" }}
-              />
-              <span className="text-lg font-semibold" style={{ color: "var(--text-faint)" }}>%</span>
-            </div>
+          <div className="grid grid-cols-2 gap-4">
+            <Field label="Risk per slot" suffix="%" value={riskText} onChange={setRiskText} />
+            <Field label="Target per slot" suffix="%" value={targetText} onChange={setTargetText} />
           </div>
+        </div>
 
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
-              Target %
-            </label>
-            <div className="flex items-center gap-2 rounded-xl border px-3 py-2" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
-              <input
-                type="number"
-                min={1} max={1000}
-                value={targetPct}
-                onChange={e => setTargetPct(Math.max(0, Number(e.target.value)))}
-                className="w-16 bg-transparent text-xl font-semibold outline-none"
-                style={{ color: "#10b981" }}
-              />
-              <span className="text-lg font-semibold" style={{ color: "var(--text-faint)" }}>%</span>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
-              Quick Set
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {QUICK_SETS.map(q => (
-                <button
-                  key={q.label}
-                  onClick={() => { setCapital(q.value); setRaw(String(q.value)); }}
-                  className="rounded-full border px-3 py-1 text-xs font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  style={{ borderColor: "var(--border)", color: "var(--text-muted)", background: "var(--bg-subtle)" }}
-                >
-                  {q.label}
-                </button>
-              ))}
-            </div>
-          </div>
+        <div className="lg:pt-4">
+          <h2 className="font-wide text-2xl leading-tight sm:text-3xl">
+            {current.wins} won, {current.losses} lost
+          </h2>
+          <p
+            className={`font-wide mt-1 text-[clamp(2.25rem,6.4vw,5rem)] leading-none tabular-nums wrap-anywhere ${
+              shownNet >= 0 ? "text-gain" : "text-loss"
+            }`}
+          >
+            <span aria-hidden="true">{signed(shownNet, formatINR(Math.abs(shownNet)))}</span>
+            <span aria-live={rolling ? "off" : "polite"} className="sr-only">
+              {signed(current.net, formatINR(Math.abs(current.net)))}
+            </span>
+          </p>
+          <p className="mt-3 text-lg text-soft">
+            That is {signed(current.pct, Math.abs(current.pct).toFixed(1))}% on your capital.{" "}
+            {minWins === undefined
+              ? "With these settings, no number of wins makes a profit."
+              : `You need at least ${minWins} ${minWins === 1 ? "win" : "wins"} out of ${SLOTS} to make a profit.`}
+          </p>
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+            <Figure label="Each slot" value={formatINR(perSlot)} />
+            <Figure label="Risk" value={formatINR(riskAmt)} className="text-loss" />
+            <Figure label="Target" value={formatINR(targetAmt)} className="text-gain" />
+            <Figure label="Risk to reward" value={riskPct > 0 ? `1 : ${(targetPct / riskPct).toFixed(1)}` : "No risk set"} />
+          </dl>
         </div>
       </div>
 
-      {/* Summary tiles */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[
-          { label: "Total Capital",   value: fmtINR(capital),   accent: "var(--accent)" },
-          { label: "Per Slot",        value: fmtINR(perSlot),   accent: "var(--text)" },
-          { label: "Max Risk / Slot", value: fmtINR(riskAmt),   accent: "#ef4444" },
-          { label: "Target / Slot",   value: fmtINR(targetAmt), accent: "#10b981" },
-        ].map(t => (
-          <div key={t.label} className="rounded-xl border p-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-            <div className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>{t.label}</div>
-            <div className="mt-1 text-lg font-bold tabular-nums" style={{ color: t.accent }}>{t.value}</div>
-          </div>
+      <div className="relative mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button
+          type="button"
+          onClick={surprise}
+          disabled={rolling}
+          className="btn-primary h-13 rounded-full px-7 text-lg font-semibold disabled:opacity-70"
+        >
+          {rolling ? "Rolling…" : "Surprise me"}
+        </button>
+        <p className="text-lg text-soft">Every slot gets a fair coin flip. Real trades aren&apos;t this even.</p>
+      </div>
+
+      <div role="group" aria-label={`Your ${SLOTS} slots`} className="relative mt-6 grid grid-cols-5 gap-2.5 sm:grid-cols-10 sm:gap-4">
+        {rolls > 0 && !rolling && current.net > 0 && <Burst key={rolls} pieces={60} />}
+        {won.map((isWin, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-pressed={isWin}
+            aria-label={`Slot ${i + 1}, ${isWin ? "win" : "loss"}`}
+            disabled={rolling}
+            onClick={() => setWon(won.map((w, j) => (j === i ? !w : w)))}
+            className="group flex flex-col items-center gap-2 rounded-[22px]"
+          >
+            <span className="glass relative block h-36 w-full overflow-hidden rounded-[22px] sm:h-56">
+              <span
+                style={{ animationDelay: `${i * 70}ms` }}
+                className={`bouncy fill-up absolute inset-x-1.5 bottom-1.5 flex justify-center rounded-[16px] px-2 pt-4 transition-[height] group-hover:brightness-110 ${
+                  isWin
+                    ? "h-[calc(100%-12px)] bg-linear-to-t from-(--c1) via-(--c2) to-(--c3) text-(--on-glow) shadow-[0_0_28px_color-mix(in_srgb,var(--c2)_55%,transparent)]"
+                    : "h-[42%] bg-[#ff9bb0] text-[#5b0f27]"
+                }`}
+              >
+                <Face key={String(isWin)} happy={isWin} delay={(i * 0.7) % 5} />
+              </span>
+            </span>
+            <span className={`font-semibold ${isWin ? "text-ink" : "text-loss"}`}>{isWin ? "Win" : "Loss"}</span>
+          </button>
         ))}
       </div>
 
-      {/* Slots grid */}
-      <div>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>10 Trade Slots</h2>
-          <div className="flex gap-4 text-xs" style={{ color: "var(--text-faint)" }}>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full bg-red-500" />Risk {riskPct}%</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full" style={{ background: "#10b981" }} />Target {targetPct}%</span>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {Array.from({ length: SLOTS }, (_, i) => (
-            <div key={i} className="rounded-xl border p-4 transition hover:border-[var(--accent)]" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
-              <div className="flex items-center justify-between">
-                <span className="rounded px-2 py-0.5 text-xs font-bold" style={{ background: "var(--accent-subtle)", color: "var(--accent)" }}>
-                  S-{String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="text-xs" style={{ color: "var(--text-faint)" }}>1/10</span>
-              </div>
-              <div className="mt-3 text-sm font-bold tabular-nums" style={{ color: "var(--text)" }}>{fmtFull(perSlot)}</div>
-              <div className="my-3 h-1 overflow-hidden rounded-full" style={{ background: "var(--border)" }}>
-                <div className="flex h-full gap-px">
-                  <div className="h-full flex-[9] rounded-l-full" style={{ background: "var(--accent)", opacity: 0.3 }} />
-                  <div className="h-full flex-[1] rounded-r-full bg-red-500" />
-                </div>
-              </div>
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs">
-                  <span style={{ color: "var(--text-faint)" }}>Risk</span>
-                  <span className="font-semibold tabular-nums text-red-500">{fmtFull(riskAmt)}</span>
-                </div>
-                <div className="flex justify-between text-xs">
-                  <span style={{ color: "var(--text-faint)" }}>Target</span>
-                  <span className="font-semibold tabular-nums" style={{ color: "#10b981" }}>{fmtFull(targetAmt)}</span>
-                </div>
-              </div>
-              <div className="mt-3 rounded py-1 text-center text-xs font-semibold" style={{ background: "var(--accent-subtle)", color: "var(--accent-muted)" }}>
-                R:R = 1 : {(targetPct / riskPct).toFixed(1)}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="border-t" style={{ borderColor: "var(--border)" }} />
-
-      {/* Scenario section */}
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
-            Profit Scenarios — All 10 Trades
-          </h2>
-          <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "rgba(16,185,129,0.1)", color: "#10b981" }}>
-            Best case: {fmtINR(maxProfit)}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-5 py-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>Total Profit if ALL 10 Win</div>
-            <div className="text-xs mt-0.5" style={{ color: "var(--text-faint)" }}>10 × (per slot × {targetPct}% target)</div>
-          </div>
-          <div className="text-2xl font-bold tabular-nums" style={{ color: "#10b981" }}>{fmtFull(maxProfit)}</div>
-        </div>
-
-        <div className="flex items-center gap-2 rounded-lg border px-4 py-3 text-xs" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)", color: "var(--text-muted)" }}>
-          <span style={{ color: "var(--accent)" }}>✦</span>
-          <span>Minimum wins needed to be profitable: <strong style={{ color: "#10b981" }}>{minWins} wins out of 10</strong></span>
-        </div>
-
-        <div className="overflow-x-auto rounded-xl border" style={{ borderColor: "var(--border)" }}>
-          <table className="w-full border-collapse text-sm">
+      <section className="mt-16">
+        <h2 className="font-wide text-2xl leading-tight sm:text-3xl">Every way it could go</h2>
+        <p className="mt-2 text-lg text-soft">
+          If all {SLOTS} slots reach the target, you make {formatINR(targetAmt * SLOTS)}.
+        </p>
+        <div className="glass mt-5 overflow-x-auto rounded-[28px] p-2 sm:p-4" tabIndex={0} role="region" aria-label="All outcomes">
+          <table className="w-full min-w-[560px] tabular-nums sm:text-lg">
             <thead>
-              <tr className="border-b" style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
-                {["Outcome", "Gross Profit", "Gross Loss", "Net P&L", "P&L %", "Return %"].map(h => (
-                  <th key={h} className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-widest first:text-left" style={{ color: "var(--text-muted)" }}>
-                    {h}
-                  </th>
-                ))}
+              <tr className="text-right text-base text-soft">
+                <th scope="col" className="px-3 py-3 text-left font-medium">Outcome</th>
+                <th scope="col" className="px-3 py-3 font-medium">Net result</th>
+                <th scope="col" className="px-3 py-3 font-medium">Return</th>
+                <th scope="col" className="px-3 py-3 font-medium">Profit</th>
+                <th scope="col" className="px-3 py-3 font-medium">Loss</th>
               </tr>
             </thead>
             <tbody>
-              {scenarios.map(({ wins, losses, profit, loss, net, pct }) => {
-                const isMinProfit = wins === minWins;
-                const isAllWin   = wins === SLOTS;
-                const isAllLoss  = wins === 0;
-                const netColor   = net >= 0 ? "#10b981" : "#ef4444";
-                const barPct     = Math.min(Math.abs(pct) / 50 * 100, 100);
-                const pctStr     = (net >= 0 ? "+" : "") + pct.toFixed(1) + "%";
-                const rowBg      = isAllWin || isMinProfit ? "rgba(16,185,129,0.04)" : isAllLoss ? "rgba(239,68,68,0.04)" : "transparent";
-
+              {scenarios.map((s) => {
+                const tone = s.net >= 0 ? "text-gain" : "text-loss";
                 return (
-                  <tr key={wins} className="border-b transition" style={{ borderColor: "var(--border)", background: rowBg }}>
-                    <td className="px-4 py-3 text-left">
-                      <span className="flex items-center gap-2">
-                        <span>
-                          <span className="font-bold" style={{ color: "#10b981" }}>{wins}W</span>
-                          {" / "}
-                          <span className="font-bold text-red-500">{losses}L</span>
-                        </span>
-                        {isAllWin    && <span className="rounded px-1.5 py-0.5 text-xs font-bold" style={{ background: "rgba(16,185,129,0.12)", color: "#10b981" }}>Best</span>}
-                        {isMinProfit && !isAllWin && <span className="rounded px-1.5 py-0.5 text-xs font-bold" style={{ background: "rgba(16,185,129,0.12)", color: "#10b981" }}>Min Profit</span>}
-                        {isAllLoss   && <span className="rounded px-1.5 py-0.5 text-xs font-bold" style={{ background: "rgba(239,68,68,0.12)", color: "#ef4444" }}>Worst</span>}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums" style={{ color: wins > 0 ? "#10b981" : "var(--text-faint)" }}>
-                      {wins > 0 ? "+" + fmtFull(profit) : "—"}
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums" style={{ color: losses > 0 ? "#ef4444" : "var(--text-faint)" }}>
-                      {losses > 0 ? "−" + fmtFull(loss) : "—"}
-                    </td>
-                    <td className="px-4 py-3 text-right font-bold tabular-nums" style={{ color: netColor }}>
-                      {net >= 0 ? "+" : "−"}{fmtFull(Math.abs(net))}
-                    </td>
-                    <td className="px-4 py-3 text-right font-bold tabular-nums" style={{ color: netColor }}>{pctStr}</td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        <div className="h-1.5 w-14 overflow-hidden rounded-full" style={{ background: "var(--border)" }}>
-                          <div className="h-full rounded-full" style={{ width: `${barPct}%`, background: netColor }} />
-                        </div>
-                        <span className="min-w-[44px] text-xs font-semibold tabular-nums" style={{ color: netColor }}>{pctStr}</span>
-                      </div>
-                    </td>
+                  <tr key={s.wins} className={`border-t border-line text-right transition-colors duration-300 ${s.wins === wins ? "bg-highlight" : ""}`}>
+                    <th scope="row" className="px-3 py-2.5 text-left font-medium">
+                      {s.wins} won, {s.losses} lost
+                    </th>
+                    <td className={`px-3 py-2.5 font-semibold ${tone}`}>{signed(s.net, formatINR(Math.abs(s.net)))}</td>
+                    <td className={`px-3 py-2.5 font-semibold ${tone}`}>{signed(s.pct, Math.abs(s.pct).toFixed(1))}%</td>
+                    <td className="px-3 py-2.5 text-soft">{formatINR(s.profit)}</td>
+                    <td className="px-3 py-2.5 text-soft">{formatINR(s.loss)}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
+    </>
+  );
+}
 
-      <div className="border-t" style={{ borderColor: "var(--border)" }} />
-
-      <div className="rounded-lg border px-4 py-3 text-xs" style={{ background: "var(--accent-subtle)", borderColor: "var(--border)", color: "var(--accent-muted)" }}>
-        ⚠ Risk is set at <strong>{riskPct}%</strong> of each slot&apos;s capital. The reward-to-risk ratio is{" "}
-        <strong>{(targetPct / riskPct).toFixed(1)}:1</strong> — for every rupee risked, the target is {(targetPct / riskPct).toFixed(1)}x. For educational and planning purposes only.
-      </div>
-
+function Figure({ label, value, className = "" }: { label: string; value: string; className?: string }) {
+  return (
+    <div>
+      <dt className="text-soft">{label}</dt>
+      <dd className={`text-xl font-semibold tabular-nums ${className}`}>{value}</dd>
     </div>
   );
 }

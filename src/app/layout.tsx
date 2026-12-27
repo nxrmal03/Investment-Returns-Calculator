@@ -1,23 +1,32 @@
 import { ClerkProvider } from "@clerk/nextjs";
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anek_Latin } from "next/font/google";
 import "./globals.css";
+import { Stars } from "@/components/Fun";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { clerkAppearance, clerkWording } from "@/lib/clerkAppearance";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// latin-ext carries the ₹ sign.
+const anek = Anek_Latin({
+  variable: "--font-anek",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
-  title: "Investment Returns Calculator",
+  title: { default: "Arise: Investment Returns Calculator", template: "%s | Arise" },
   description:
-    "Modern investment returns calculator with SIP mode and visual breakdown.",
+    "See what a lump sum or monthly SIP could grow to, and plan your capital across trades.",
+  openGraph: { siteName: "Arise", type: "website" },
+  twitter: { card: "summary_large_image" },
+};
+
+// The page colours, so a phone's browser bar matches.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e0f2ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#04111c" },
+  ],
 };
 
 export default function RootLayout({
@@ -26,13 +35,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ClerkProvider>
+    <html lang="en" className={anek.variable} suppressHydrationWarning>
+      <body>
+        <ClerkProvider appearance={clerkAppearance} localization={clerkWording}>
           <ThemeProvider>
-          {children}
+            <Stars />
+            {children}
           </ThemeProvider>
         </ClerkProvider>
       </body>

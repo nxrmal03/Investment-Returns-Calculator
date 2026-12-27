@@ -1,7 +1,8 @@
 "use client";
 
+import { Field } from "@/components/Field";
 import type { Mode } from "@/lib/finance";
-import type { HTMLAttributes } from "react";
+import { useId, type CSSProperties } from "react";
 
 export type InvestmentFormValues = {
   principal: string;
@@ -15,6 +16,8 @@ export type InvestmentFormErrors = Partial<
   Record<keyof InvestmentFormValues, string>
 >;
 
+const SLIDER_MAX = 40;
+
 export function InvestmentForm({
   values,
   errors,
@@ -24,174 +27,96 @@ export function InvestmentForm({
   errors: InvestmentFormErrors;
   onChange: (next: InvestmentFormValues) => void;
 }) {
-  return (
-    <div>
+  const yearsId = useId();
+  const fill = Math.min(100, Math.max(0, (values.years / SLIDER_MAX) * 100));
 
-      {/* Header + mode toggle */}
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold" style={{ color: "var(--text)" }}>
-          Calculator inputs
-        </h2>
-        <div
-          className="flex items-center gap-1 rounded-lg border p-1 text-xs"
-          style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}
-        >
-          {(["lumpsum", "sip"] as Mode[]).map((m) => (
+  return (
+    <div className="flex flex-col gap-5">
+      <div role="group" aria-label="Investment type" className="flex rounded-full bg-well p-1">
+        {(["lumpsum", "sip"] as Mode[]).map((m) => {
+          const active = values.mode === m;
+          return (
             <button
               key={m}
               type="button"
+              aria-pressed={active}
               onClick={() => onChange({ ...values, mode: m })}
-              className="rounded-md px-3 py-1.5 font-medium transition"
-              style={
-                values.mode === m
-                  ? { background: "var(--surface)", color: "var(--text)", boxShadow: "0 1px 3px rgba(0,0,0,0.08)" }
-                  : { color: "var(--text-muted)" }
-              }
+              className={`h-11 flex-1 rounded-full transition-colors ${
+                active ? "btn-primary font-semibold" : "font-medium text-soft hover:text-ink"
+              }`}
             >
-              {m === "lumpsum" ? "Lump sum" : "SIP"}
+              {m === "lumpsum" ? "Lump sum" : "Monthly SIP"}
             </button>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
-      {/* Fields */}
-      <div className="mt-5 flex flex-col gap-3">
+      <Field
+        label={values.mode === "sip" ? "Initial investment" : "Investment amount"}
+        prefix="₹"
+        value={values.principal}
+        placeholder="1,00,000"
+        error={errors.principal}
+        onChange={(v) => onChange({ ...values, principal: v })}
+      />
+
+      {values.mode === "sip" && (
         <Field
-          label={values.mode === "sip" ? "Initial investment" : "Investment amount"}
+          label="Monthly investment"
           prefix="₹"
-          value={values.principal}
-          inputMode="decimal"
-          placeholder="1,00,000"
-          error={errors.principal}
-          onChange={(v) => onChange({ ...values, principal: v })}
+          value={values.monthlyInvestment}
+          placeholder="5,000"
+          error={errors.monthlyInvestment}
+          onChange={(v) => onChange({ ...values, monthlyInvestment: v })}
         />
+      )}
 
-        <Field
-          label="Expected annual return"
-          suffix="%"
-          value={values.annualRatePct}
-          inputMode="decimal"
-          placeholder="12"
-          error={errors.annualRatePct}
-          onChange={(v) => onChange({ ...values, annualRatePct: v })}
-        />
+      <Field
+        label="Expected annual return"
+        suffix="%"
+        value={values.annualRatePct}
+        placeholder="12"
+        error={errors.annualRatePct}
+        onChange={(v) => onChange({ ...values, annualRatePct: v })}
+      />
 
-        {values.mode === "sip" && (
-          <Field
-            label="Monthly investment"
-            prefix="₹"
-            value={values.monthlyInvestment}
-            inputMode="decimal"
-            placeholder="5,000"
-            error={errors.monthlyInvestment}
-            onChange={(v) => onChange({ ...values, monthlyInvestment: v })}
-          />
-        )}
-
-        {/* Years slider */}
-        <div
-          className="rounded-xl border p-4"
-          style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>
-              Time period
-            </span>
-            <div className="flex items-center gap-1.5">
-              <input
-                className="w-14 rounded-lg border bg-transparent px-2 py-1 text-right text-sm font-semibold outline-none transition"
-                style={{ borderColor: "var(--border)", color: "var(--text)" }}
-                type="number"
-                min={0}
-                step={0.5}
-                value={values.years}
-                onChange={(e) =>
-                  onChange({
-                    ...values,
-                    years: Number.isFinite(e.target.valueAsNumber) ? e.target.valueAsNumber : 0,
-                  })
-                }
-              />
-              <span className="text-xs" style={{ color: "var(--text-muted)" }}>yrs</span>
-            </div>
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={40}
-            step={0.5}
-            value={values.years}
-            onChange={(e) => onChange({ ...values, years: Number(e.target.value) })}
-            className="mt-3 w-full"
-            style={{ accentColor: "var(--accent)" }}
-          />
-          <div className="mt-1 flex justify-between text-[10px]" style={{ color: "var(--text-faint)" }}>
-            <span>0</span>
-            <span>20</span>
-            <span>40 yrs</span>
-          </div>
-          {errors.years && (
-            <p className="mt-2 text-xs font-medium" style={{ color: "#ef4444" }}>{errors.years}</p>
-          )}
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <label htmlFor={yearsId} className="font-medium text-soft">
+            Time period
+          </label>
+          <span className="flex items-center gap-2 font-medium">
+            <input
+              id={yearsId}
+              className="h-11 w-18 rounded-[14px] border border-line-strong bg-well px-2 text-center text-lg tabular-nums"
+              type="number"
+              min={0}
+              max={60}
+              step={0.5}
+              value={values.years}
+              onChange={(e) =>
+                onChange({
+                  ...values,
+                  years: Number.isFinite(e.target.valueAsNumber) ? e.target.valueAsNumber : 0,
+                })
+              }
+            />
+            years
+          </span>
         </div>
+        <input
+          type="range"
+          aria-label="Time period in years"
+          min={0}
+          max={SLIDER_MAX}
+          step={0.5}
+          value={values.years}
+          onChange={(e) => onChange({ ...values, years: Number(e.target.value) })}
+          className="range mt-1 w-full"
+          style={{ "--fill": `${fill}%` } as CSSProperties}
+        />
+        {errors.years && <p className="font-medium text-loss">{errors.years}</p>}
       </div>
     </div>
-  );
-}
-
-function Field({
-  label,
-  prefix,
-  suffix,
-  value,
-  placeholder,
-  inputMode,
-  error,
-  onChange,
-}: {
-  label: string;
-  prefix?: string;
-  suffix?: string;
-  value: string;
-  placeholder?: string;
-  inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
-  error?: string;
-  onChange: (next: string) => void;
-}) {
-  return (
-    <label
-      className="block rounded-xl border p-4 cursor-text"
-      style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}
-    >
-      <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>
-        {label}
-      </span>
-      <div
-        className="mt-2 flex items-center gap-1.5 rounded-lg border px-3 py-2"
-        style={{ background: "var(--surface)", borderColor: error ? "#fca5a5" : "var(--border)" }}
-      >
-        {prefix && (
-          <span className="text-sm font-semibold select-none" style={{ color: "var(--text-faint)" }}>
-            {prefix}
-          </span>
-        )}
-        <input
-          className="flex-1 bg-transparent text-sm font-semibold outline-none placeholder:font-normal"
-          style={{ color: "var(--text)" }}
-          value={value}
-          inputMode={inputMode}
-          placeholder={placeholder}
-          onChange={(e) => onChange(e.target.value)}
-        />
-        {suffix && (
-          <span className="text-sm font-semibold select-none" style={{ color: "var(--text-faint)" }}>
-            {suffix}
-          </span>
-        )}
-      </div>
-      {error && (
-        <p className="mt-1.5 text-xs font-medium" style={{ color: "#ef4444" }}>{error}</p>
-      )}
-    </label>
   );
 }

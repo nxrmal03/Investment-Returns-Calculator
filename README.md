@@ -1,6 +1,6 @@
-# Investment Returns Calculator (Next.js + React + Tailwind + Recharts)
+# Arise: Investment Returns Calculator
 
-A modern, responsive investment returns calculator built with **Next.js App Router**, **Tailwind CSS**, and **Recharts**. It supports **lump sum** and **SIP (monthly contribution)** modes, real-time calculation, validation, INR formatting, and dark mode.
+A modern, responsive investment returns calculator built with **Next.js App Router** and **Tailwind CSS**. It supports **lump sum** and **SIP (monthly contribution)** modes, real-time calculation, validation, INR formatting, and dark mode.
 
 ## Features
 
@@ -14,7 +14,8 @@ A modern, responsive investment returns calculator built with **Next.js App Rout
   - Estimated returns (profit)
   - Total value (invested + returns)
 - **Visualization**:
-  - Pie chart (Invested vs Returns) with Recharts
+  - Animated growth curve: hover or drag to read any year
+- **Capital Planner** (`/capital-planner`): splits capital into 10 slots and shows every mix of wins and losses
 - **UX**:
   - Responsive, fintech-style UI
   - Real-time updates
@@ -41,8 +42,8 @@ Uses monthly compounding:
 - **React** (function components + hooks)
 - **TypeScript**
 - **Tailwind CSS**
-- **Recharts**
 - **next-themes** (dark mode)
+- **Clerk** (sign-in)
 
 ## Getting started (local)
 
@@ -54,6 +55,15 @@ npm run dev
 ```
 
 Then open `http://localhost:3000`.
+
+## Sign-in keys
+
+Sign-in needs two keys from the [Clerk dashboard](https://dashboard.clerk.com/~/api-keys):
+
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+- `CLERK_SECRET_KEY`
+
+For local work, put them in `.env.local` and never commit that file. On Vercel, add them under Settings, Environment Variables, for both **Production** (the live site) and **Preview** (test copies of pull requests), then redeploy. Without the secret key, every page answers "Internal Server Error".
 
 ## Scripts
 
@@ -67,5 +77,5 @@ npm run lint
 ## Project structure
 
 - `src/app/`: Next.js routes + global styles
-- `src/components/`: UI components (`InvestmentForm`, `ResultsDisplay`, `ReturnsPieChart`, theme components)
+- `src/components/`: UI components (`InvestmentForm`, `ResultsDisplay`, `GrowthCurve`, `CapitalSlotPlanner`, theme components)
 - `src/lib/`: calculation + formatting helpers
