@@ -1,5 +1,6 @@
 import { CapitalSlotPlanner } from "@/components/CapitalSlotPlanner";
-import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export default function CapitalPlannerPage() {
   return (

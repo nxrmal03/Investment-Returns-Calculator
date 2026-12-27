@@ -64,12 +64,3 @@ export function SiteHeader() {
     </>
   );
 }
-
-export function SiteFooter() {
-  // The space below keeps the last line clear of the dock.
-  return (
-    <footer className="px-6 pt-10 pb-32 text-center text-soft">
-      For educational and planning purposes only. Actual returns will vary.
-    </footer>
-  );
-}

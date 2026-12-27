@@ -258,6 +258,32 @@ body::before {
     }
   }
 
+  /* Footer: example investments sliding past. Hovering or focusing the strip pauses it. */
+  .ticker {
+    display: flex;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--b1), var(--b2) 55%, var(--b3));
+    color: #ffffff;
+  }
+  .ticker ul {
+    display: flex;
+    flex: none;
+    justify-content: space-around;
+    min-width: 100%;
+    animation: ticker 45s linear infinite;
+  }
+  .ticker:is(:hover, :focus-visible) ul {
+    animation-play-state: paused;
+  }
+  .ticker li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px 32px;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
   .btn-primary {
     background: linear-gradient(135deg, var(--b1), var(--b2) 50%, var(--b3));
     color: #ffffff;
@@ -354,6 +380,11 @@ body::before {
   }
 }
 
+@keyframes ticker {
+  to {
+    transform: translateX(-100%);
+  }
+}
 @keyframes sunrise {
   from {
     transform: translateY(45%);
@@ -439,5 +470,12 @@ body::before {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+  /* Without the movement, the strip scrolls by hand. */
+  .ticker {
+    overflow-x: auto;
+  }
+  .ticker ul[aria-hidden] {
+    display: none;
   }
 }

@@ -3,7 +3,8 @@
 import { GrowthCurve } from "@/components/GrowthCurve";
 import { InvestmentForm, type InvestmentFormErrors, type InvestmentFormValues } from "@/components/InvestmentForm";
 import { ResultsDisplay } from "@/components/ResultsDisplay";
-import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { calculateReturns } from "@/lib/finance";
 import Link from "next/link";
 import { useMemo, useState } from "react";
