@@ -238,7 +238,10 @@ export function GrowthCurve({
             setReading(false);
             launch();
           }}
-          className="absolute bottom-4 left-5 h-11 rounded-full bg-white px-5 font-semibold text-(--b1) transition-transform hover:scale-105 active:scale-95"
+          className={`absolute bottom-4 left-5 h-11 rounded-full bg-white px-5 font-semibold text-(--b1) transition-transform hover:scale-105 active:scale-95 ${
+            // On a phone the figures being read need this space.
+            flying || reading ? "max-lg:pointer-events-none max-lg:opacity-0" : ""
+          }`}
         >
           Launch again
         </button>
