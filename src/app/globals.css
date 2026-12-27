@@ -47,6 +47,7 @@
   --glass-edge-top: #ffffff;
   --glass-shadow: 0 24px 48px -12px color-mix(in srgb, var(--i2) 26%, transparent);
   --well: rgb(255 255 255 / 0.72);
+  --field: #ffffff;
   --line: color-mix(in srgb, var(--i2) 16%, transparent);
   --line-strong: color-mix(in srgb, var(--i2) 55%, transparent);
   --highlight: color-mix(in srgb, var(--c2) 18%, transparent);
@@ -63,6 +64,7 @@
   --glass-edge-top: rgb(255 255 255 / 0.36);
   --glass-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.6);
   --well: color-mix(in srgb, var(--void) 58%, transparent);
+  --field: var(--void);
   --line: color-mix(in srgb, var(--growth) 16%, transparent);
   --line-strong: color-mix(in srgb, var(--growth) 50%, transparent);
   --highlight: color-mix(in srgb, var(--c2) 26%, transparent);

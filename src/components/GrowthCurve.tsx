@@ -52,9 +52,12 @@ function milestones(years: number, project: (years: number) => CalculatorResult)
 export function GrowthCurve({
   years,
   project,
+  replay = true,
 }: {
   years: number;
   project: (years: number) => CalculatorResult;
+  /** Shows the "Launch again" button. */
+  replay?: boolean;
 }) {
   const id = useId();
   const plot = useRef<HTMLDivElement>(null);
@@ -230,21 +233,23 @@ export function GrowthCurve({
           </div>
         </div>
 
-        <button
-          type="button"
-          onPointerDown={(e) => e.stopPropagation()}
-          onPointerMove={(e) => e.stopPropagation()}
-          onClick={() => {
-            setReading(false);
-            launch();
-          }}
-          className={`absolute bottom-4 left-5 h-11 rounded-full bg-white px-5 font-semibold text-(--b1) transition-transform hover:scale-105 active:scale-95 ${
-            // On a phone the figures being read need this space.
-            flying || reading ? "max-lg:pointer-events-none max-lg:opacity-0" : ""
-          }`}
-        >
-          Launch again
-        </button>
+        {replay && (
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerMove={(e) => e.stopPropagation()}
+            onClick={() => {
+              setReading(false);
+              launch();
+            }}
+            className={`absolute bottom-4 left-5 h-11 rounded-full bg-white px-5 font-semibold text-(--b1) transition-transform hover:scale-105 active:scale-95 ${
+              // On a phone the figures being read need this space.
+              flying || reading ? "max-lg:pointer-events-none max-lg:opacity-0" : ""
+            }`}
+          >
+            Launch again
+          </button>
+        )}
       </div>
 
       <div className="relative h-9 shrink-0 text-soft" aria-hidden="true">

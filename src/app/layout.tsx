@@ -4,6 +4,7 @@ import { Anek_Latin } from "next/font/google";
 import "./globals.css";
 import { Stars } from "@/components/Fun";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { clerkAppearance } from "@/lib/clerkAppearance";
 
 // latin-ext carries the ₹ sign.
 const anek = Anek_Latin({
@@ -26,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={anek.variable} suppressHydrationWarning>
       <body>
-        <ClerkProvider appearance={{ variables: { colorPrimary: "#0f766e" } }}>
+        <ClerkProvider appearance={clerkAppearance}>
           <ThemeProvider>
             <Stars />
             {children}

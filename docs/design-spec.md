@@ -88,6 +88,7 @@ two rows of five and the table scrolls inside its own panel.
 - **Surprise me:** settles the ten slots one by one with an even chance each. Confetti only when the result is a profit.
 - **Trade cell:** a toggle button. It fills and smiles for a win, drops and frowns for a loss, and always has a text label.
 - **Logo:** the smiling rocket, climbing, with "Arise" to its right. It always appears as that pair, and the rocket alone on a blue and teal tile is the browser tab icon.
+- **Sign-in and sign-up:** the same layout as the calculator: Clerk's form in the controls' place, a headline and a worked example beside it, and the curve behind. Clerk's form, pop-ups and account menu take the palette from `src/lib/clerkAppearance.ts`.
 - **Dock:** the main navigation, fixed at the bottom on every screen size, chosen by the site owner over a top bar. Each item has an icon and a word, and lifts on hover. The current page is filled. It is more solid than other glass, because the page scrolls behind it.
 - **Theme toggle:** sits in the dock. Follows the device first, then the visitor's choice.
 

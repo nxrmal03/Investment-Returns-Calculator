@@ -1,14 +1,10 @@
+import { AuthShell } from "@/components/AuthShell";
 import { SignUp } from "@clerk/nextjs";
-import { Logo } from "@/components/Logo";
-import { Suspense } from "react";
 
 export default function SignUpPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-4 py-12">
-      <Logo className="text-4xl" />
-      <Suspense>
-        <SignUp />
-      </Suspense>
-    </main>
+    <AuthShell title="Watch your money rise">
+      <SignUp />
+    </AuthShell>
   );
 }
