@@ -43,6 +43,7 @@ Uses monthly compounding:
 - **TypeScript**
 - **Tailwind CSS**
 - **next-themes** (dark mode)
+- **Clerk** (sign-in)
 
 ## Getting started (local)
 
@@ -54,6 +55,15 @@ npm run dev
 ```
 
 Then open `http://localhost:3000`.
+
+## Sign-in keys
+
+Sign-in needs two keys from the [Clerk dashboard](https://dashboard.clerk.com/~/api-keys):
+
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+- `CLERK_SECRET_KEY`
+
+For local work, put them in `.env.local` and never commit that file. On Vercel, add them under Settings, Environment Variables, for both **Production** (the live site) and **Preview** (test copies of pull requests), then redeploy. Without the secret key, every page answers "Internal Server Error".
 
 ## Scripts
 
