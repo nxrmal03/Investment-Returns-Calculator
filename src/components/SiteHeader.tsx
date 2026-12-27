@@ -1,6 +1,7 @@
 "use client";
 
 import { DockIcon } from "@/components/DockIcon";
+import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SignInButton, UserButton, useAuth } from "@clerk/nextjs";
 import Link from "next/link";
@@ -19,8 +20,8 @@ export function SiteHeader() {
   return (
     <>
       <header className="flex justify-center px-5 pt-4">
-        <Link href="/" className="font-wide flex h-11 items-center text-xl">
-          Arise
+        <Link href="/" className="flex h-11 items-center">
+          <Logo className="text-2xl" />
         </Link>
       </header>
       <div className="dock glass fixed left-1/2 z-50 flex -translate-x-1/2 rounded-[28px] p-1.5">
