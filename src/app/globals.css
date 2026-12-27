@@ -173,6 +173,91 @@ body::before {
     }
   }
 
+  /* Sign-in: the sun, its glow and the sea */
+  .sun {
+    position: absolute;
+    left: 50%;
+    border-radius: 50%;
+    translate: -50% 0;
+    background: linear-gradient(#fde68a, var(--c3) 45%, #f59e0b);
+    animation: sunrise 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sun-wide {
+    bottom: calc(23% - 380px);
+    width: 760px;
+    height: 760px;
+  }
+  .sun-phone {
+    display: none;
+    top: -116px;
+    width: 270px;
+    height: 270px;
+  }
+  .sun-glow {
+    position: absolute;
+    left: 50%;
+    bottom: 23%;
+  }
+  .sun-glow span {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: var(--c3);
+    opacity: 0.1;
+    animation: glow 5s ease-in-out infinite alternate;
+  }
+  .sun-glow span:nth-child(1) {
+    --size: 1500px;
+  }
+  .sun-glow span:nth-child(2) {
+    --size: 1220px;
+    animation-delay: -1.5s;
+  }
+  .sun-glow span:nth-child(3) {
+    --size: 980px;
+    animation-delay: -3s;
+  }
+  .sea {
+    position: absolute;
+    inset: 77% 0 0;
+    background: linear-gradient(var(--c2), var(--b1));
+  }
+  .sea::before {
+    content: "";
+    position: absolute;
+    inset: 14px 0 0;
+    margin: auto;
+    width: min(560px, 90vw);
+    background: repeating-linear-gradient(#fde68a 0 5px, transparent 5px 24px);
+    opacity: 0.55;
+    clip-path: polygon(0 0, 100% 0, 66% 100%, 34% 100%);
+    -webkit-mask: linear-gradient(#000, transparent 90%);
+    mask: linear-gradient(#000, transparent 90%);
+  }
+  @media (max-width: 767px) {
+    .sun-wide {
+      display: none;
+    }
+    .sun-phone {
+      display: block;
+    }
+    .sun-glow {
+      top: 330px;
+      bottom: auto;
+    }
+    .sun-glow span:nth-child(1) {
+      --size: 760px;
+    }
+    .sun-glow span:nth-child(2) {
+      --size: 590px;
+    }
+    .sun-glow span:nth-child(3) {
+      --size: 430px;
+    }
+  }
+
   .btn-primary {
     background: linear-gradient(135deg, var(--b1), var(--b2) 50%, var(--b3));
     color: #ffffff;
@@ -269,6 +354,16 @@ body::before {
   }
 }
 
+@keyframes sunrise {
+  from {
+    transform: translateY(45%);
+  }
+}
+@keyframes glow {
+  to {
+    scale: 1.05;
+  }
+}
 @keyframes twinkle {
   50% {
     opacity: 0.12;

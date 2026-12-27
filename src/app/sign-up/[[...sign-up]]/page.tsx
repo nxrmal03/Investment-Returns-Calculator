@@ -3,7 +3,7 @@ import { SignUp } from "@clerk/nextjs";
 
 export default function SignUpPage() {
   return (
-    <AuthShell title="Watch your money rise">
+    <AuthShell title="A new day for your money">
       <SignUp />
     </AuthShell>
   );

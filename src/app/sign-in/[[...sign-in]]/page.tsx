@@ -3,7 +3,7 @@ import { SignIn } from "@clerk/nextjs";
 
 export default function SignInPage() {
   return (
-    <AuthShell title="Welcome back, captain">
+    <AuthShell title="Rise and shine">
       <SignIn />
     </AuthShell>
   );

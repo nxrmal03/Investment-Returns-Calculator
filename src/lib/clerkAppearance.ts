@@ -1,6 +1,12 @@
 import type { ClerkProvider } from "@clerk/nextjs";
 import type { ComponentProps } from "react";
 
+// Clearer edges than Clerk's own, without hiding its focus and error styles.
+const outlined = {
+  minHeight: "48px",
+  "&:not(:focus):not([aria-invalid=true])": { border: "1px solid var(--line-strong) !important", boxShadow: "none !important" },
+};
+
 /**
  * Clerk's sign-in box, account menu and pop-ups in the site's colours.
  * These are the palette variables from globals.css, so both themes follow along.
@@ -26,8 +32,8 @@ export const clerkAppearance: ComponentProps<typeof ClerkProvider>["appearance"]
   elements: {
     cardBox: { borderRadius: "28px", border: "1px solid var(--glass-edge)", boxShadow: "var(--glass-shadow)" },
     headerTitle: { fontStretch: "125%", fontWeight: 600, letterSpacing: "-0.02em", fontSize: "1.5rem", lineHeight: 1.2 },
-    formFieldInput: { minHeight: "48px", border: "1px solid var(--line-strong)", boxShadow: "none" },
-    socialButtonsBlockButton: { minHeight: "48px", border: "1px solid var(--line-strong)", boxShadow: "none", color: "var(--ink)" },
+    formFieldInput: outlined,
+    socialButtonsBlockButton: { ...outlined, color: "var(--ink)" },
     formButtonPrimary: {
       minHeight: "48px",
       borderRadius: "9999px",
