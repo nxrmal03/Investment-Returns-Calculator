@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Sign up" };
 
 export default function SignUpPage() {
   return (
-    <AuthShell title="A new day for your money">
+    <AuthShell>
       <SignUp />
     </AuthShell>
   );
