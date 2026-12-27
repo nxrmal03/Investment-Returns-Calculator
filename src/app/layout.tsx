@@ -1,23 +1,21 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anek_Latin } from "next/font/google";
 import "./globals.css";
+import { Stars } from "@/components/Fun";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// latin-ext carries the ₹ sign.
+const anek = Anek_Latin({
+  variable: "--font-anek",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
   title: "Investment Returns Calculator",
   description:
-    "Modern investment returns calculator with SIP mode and visual breakdown.",
+    "See what a lump sum or monthly SIP could grow to, and plan your capital across trades.",
 };
 
 export default function RootLayout({
@@ -26,13 +24,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ClerkProvider>
+    <html lang="en" className={anek.variable} suppressHydrationWarning>
+      <body>
+        <ClerkProvider appearance={{ variables: { colorPrimary: "#7c3aed" } }}>
           <ThemeProvider>
-          {children}
+            <Stars />
+            {children}
           </ThemeProvider>
         </ClerkProvider>
       </body>

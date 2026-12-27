@@ -1,14 +1,12 @@
 "use client";
 
+import { GrowthCurve } from "@/components/GrowthCurve";
 import { InvestmentForm, type InvestmentFormErrors, type InvestmentFormValues } from "@/components/InvestmentForm";
 import { ResultsDisplay } from "@/components/ResultsDisplay";
-import { ReturnsPieChart } from "@/components/ReturnsPieChart";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { useAuth } from "@clerk/nextjs";
-import { SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
-import Link from "next/link";
+import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { calculateReturns } from "@/lib/finance";
-import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 
 const DEFAULTS: InvestmentFormValues = {
   principal: "100000",
@@ -38,154 +36,63 @@ function validate(values: InvestmentFormValues): InvestmentFormErrors {
 }
 
 export default function Home() {
-  const { isSignedIn } = useAuth();
   const [values, setValues] = useState<InvestmentFormValues>(DEFAULTS);
   const errors = useMemo(() => validate(values), [values]);
   const hasErrors = Object.keys(errors).length > 0;
 
-  const result = useMemo(() => {
+  function project(years: number) {
     if (hasErrors) return { totalInvested: 0, totalValue: 0, estimatedReturns: 0 };
     return calculateReturns({
       principal: parseNumber(values.principal),
       annualRatePct: parseNumber(values.annualRatePct),
-      years: values.years,
+      years,
       mode: values.mode,
       monthlyInvestment: values.mode === "sip" ? parseNumber(values.monthlyInvestment) : undefined,
     });
-  }, [hasErrors, values]);
+  }
+
+  const result = project(values.years);
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--bg)" }}>
-
-      {/* Nav */}
-      <nav className="border-b sticky top-0 z-50 backdrop-blur-md" style={{ borderColor: "var(--border)", background: "color-mix(in srgb, var(--bg) 85%, transparent)" }}>
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
-          <div className="flex items-center gap-7">
-            <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>
-              InvestIQ
-            </span>
-            <div className="hidden items-center gap-5 text-sm md:flex" style={{ color: "var(--text-muted)" }}>
-              <a href="#calculator" className="transition hover:text-[var(--text)]">Calculator</a>
-              <Link href="/capital-planner" className="transition hover:text-[var(--text)]">Capital Planner</Link>
+    <>
+      <SiteHeader />
+      <main>
+        {/* The curve runs edge to edge. On large screens the controls float over it. */}
+        <section id="calculator" className="relative scroll-mt-24 overflow-x-clip pt-10 lg:pt-14">
+          <div className="pointer-events-none relative z-10 mx-auto flex max-w-6xl flex-col gap-6 px-5 sm:px-6 lg:grid lg:grid-cols-[380px_1fr] lg:gap-14 lg:pb-44">
+            <div className="glass pointer-events-auto order-3 rounded-[28px] p-5 sm:p-7 lg:order-none">
+              <InvestmentForm values={values} errors={errors} onChange={setValues} />
+            </div>
+            <div className="lg:pt-4">
+              <ResultsDisplay
+                years={values.years}
+                totalInvested={result.totalInvested}
+                estimatedReturns={result.estimatedReturns}
+                totalValue={result.totalValue}
+              />
+            </div>
+            <div className="pointer-events-auto -mx-5 h-72 sm:-mx-6 lg:hidden">
+              <GrowthCurve years={values.years} project={project} />
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            {isSignedIn ? (
-              <UserButton />
-            ) : (
-              <>
-                <SignInButton mode="modal">
-                  <button className="rounded-lg px-3 py-1.5 text-sm transition" style={{ color: "var(--text-muted)" }}>
-                    Sign in
-                  </button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <button className="rounded-lg px-4 py-1.5 text-sm font-medium transition" style={{ background: "var(--accent)", color: "var(--accent-fg)" }}>
-                    Sign up
-                  </button>
-                </SignUpButton>
-              </>
-            )}
-            <ThemeToggle />
+          <div className="absolute inset-x-0 bottom-0 hidden h-[23rem] lg:block">
+            <GrowthCurve years={values.years} project={project} />
           </div>
-        </div>
-      </nav>
+        </section>
 
-      {/* Hero */}
-      <section className="border-b px-5 py-16 text-center" style={{ borderColor: "var(--border)", background: "var(--bg-subtle)" }}>
-        <div className="mx-auto max-w-2xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium" style={{ borderColor: "var(--border)", background: "var(--surface)", color: "var(--text-muted)" }}>
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--accent)" }} />
-            Free · Results as you type
+        <section className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 pt-20 sm:px-6">
+          <div className="max-w-xl">
+            <h2 className="font-wide text-2xl leading-tight sm:text-3xl">Trading with that capital?</h2>
+            <p className="mt-2 text-lg text-soft">
+              Split it into 10 equal slots, set your risk and target, and see every way the trades could go.
+            </p>
           </div>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl" style={{ color: "var(--text)" }}>
-            Plan your investments
-            <br />
-            <span style={{ color: "var(--accent)" }}>with confidence</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            Calculate compound returns and plan capital allocation — all in one clean tool.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#calculator"
-              className="rounded-lg px-5 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-90"
-              style={{ background: "var(--accent)", color: "var(--accent-fg)" }}
-            >
-              Open calculator
-            </a>
-            <Link
-              href="/capital-planner"
-              className="rounded-lg border px-5 py-2.5 text-sm font-medium transition hover:border-[var(--border-strong)]"
-              style={{ background: "var(--surface)", borderColor: "var(--border)", color: "var(--text)" }}
-            >
-              Capital Planner →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Calculator */}
-      <section id="calculator" className="border-b px-5 py-14" style={{ borderColor: "var(--border)" }}>
-        <div className="mx-auto max-w-5xl">
-
-          {/* Single unified card */}
-          <div className="overflow-hidden rounded-2xl border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-
-            {/* Card header */}
-            <div className="flex items-center justify-between border-b px-6 py-4" style={{ borderColor: "var(--border)", background: "var(--bg-subtle)" }}>
-              <div>
-                <h2 className="text-sm font-semibold" style={{ color: "var(--text)" }}>Investment Returns Calculator</h2>
-                <p className="text-xs" style={{ color: "var(--text-muted)" }}>Results update as you type</p>
-              </div>
-              <span
-                className="rounded-full px-2.5 py-1 text-xs font-medium"
-                style={
-                  hasErrors
-                    ? { background: "#fef2f2", color: "#991b1b" }
-                    : { background: "var(--accent-subtle)", color: "var(--accent-muted)" }
-                }
-              >
-                {hasErrors ? "Fix inputs" : "✓ Ready"}
-              </span>
-            </div>
-
-            {/* Card body */}
-            <div className="grid divide-y lg:grid-cols-2 lg:divide-y-0" style={{ "--tw-divide-opacity": 1, borderColor: "var(--border)" } as React.CSSProperties}>
-
-              {/* Left: inputs */}
-              <div className="p-6">
-                <InvestmentForm values={values} errors={errors} onChange={setValues} />
-              </div>
-
-              {/* Right: results + chart */}
-              <div className="p-6 space-y-5">
-                <ResultsDisplay
-                  totalInvested={result.totalInvested}
-                  estimatedReturns={result.estimatedReturns}
-                  totalValue={result.totalValue}
-                />
-                <div>
-                  <ReturnsPieChart invested={result.totalInvested} returns={result.estimatedReturns} />
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="px-5 py-8">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4">
-          <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>InvestIQ</span>
-          <div className="flex gap-5 text-xs" style={{ color: "var(--text-muted)" }}>
-            <Link href="/capital-planner" className="hover:text-[var(--text)] transition">Capital Planner</Link>
-          </div>
-          <span className="text-xs" style={{ color: "var(--text-faint)" }}>For educational purposes only.</span>
-        </div>
-      </footer>
-    </div>
+          <Link href="/capital-planner" className="btn-primary flex h-12 items-center rounded-full px-6 text-lg font-semibold">
+            Open Capital Planner
+          </Link>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
