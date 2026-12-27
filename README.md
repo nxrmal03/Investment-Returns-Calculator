@@ -1,6 +1,6 @@
-# Investment Returns Calculator (Next.js + React + Tailwind + Recharts)
+# Investment Returns Calculator (Next.js + React + Tailwind)
 
-A modern, responsive investment returns calculator built with **Next.js App Router**, **Tailwind CSS**, and **Recharts**. It supports **lump sum** and **SIP (monthly contribution)** modes, real-time calculation, validation, INR formatting, and dark mode.
+A modern, responsive investment returns calculator built with **Next.js App Router** and **Tailwind CSS**. It supports **lump sum** and **SIP (monthly contribution)** modes, real-time calculation, validation, INR formatting, and dark mode.
 
 ## Features
 
@@ -14,7 +14,7 @@ A modern, responsive investment returns calculator built with **Next.js App Rout
   - Estimated returns (profit)
   - Total value (invested + returns)
 - **Visualization**:
-  - Pie chart (Invested vs Returns) with Recharts
+  - Animated growth curve: hover or drag to read any year
 - **UX**:
   - Responsive, fintech-style UI
   - Real-time updates
@@ -41,7 +41,6 @@ Uses monthly compounding:
 - **React** (function components + hooks)
 - **TypeScript**
 - **Tailwind CSS**
-- **Recharts**
 - **next-themes** (dark mode)
 
 ## Getting started (local)
@@ -67,5 +66,5 @@ npm run lint
 ## Project structure
 
 - `src/app/`: Next.js routes + global styles
-- `src/components/`: UI components (`InvestmentForm`, `ResultsDisplay`, `ReturnsPieChart`, theme components)
+- `src/components/`: UI components (`InvestmentForm`, `ResultsDisplay`, `GrowthCurve`, `CapitalSlotPlanner`, theme components)
 - `src/lib/`: calculation + formatting helpers

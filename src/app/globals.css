@@ -2,39 +2,39 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The palette. Everything else on the page is mixed from these. */
+/* The Peacock palette: royal blue, teal and gold. Everything else on the page is mixed from these. */
 :root {
   /* Light source: the curve, winning cells and the slider */
-  --c1: #6366f1;
-  --c2: #8b5cf6;
-  --c3: #d946ef;
-  --crest: #f5d0fe;
-  --on-glow: #ffffff;
+  --c1: #1e40af;
+  --c2: #0d9488;
+  --c3: #fbbf24;
+  --crest: #fff0bf;
+  --on-glow: #03201f;
   /* Buttons: darker, so white text stays readable */
-  --b1: #4f46e5;
-  --b2: #7c3aed;
-  --b3: #a21caf;
+  --b1: #1e3a8a;
+  --b2: #0f766e;
+  --b3: #92580a;
   /* Money put in */
-  --i1: #312e81;
-  --i2: #5b21b6;
-  --deep: #1e0b3b;
+  --i1: #172554;
+  --i2: #134e6b;
+  --deep: #071d33;
 
   color-scheme: light;
-  --void: #ece5fb;
+  --void: #e0f2ef;
   --ink: var(--deep);
-  --ink-soft: #55427a;
-  --growth: #7e22ce;
-  --gain: #0b6478;
+  --ink-soft: #37566a;
+  --growth: #8a4b04;
+  --gain: #0b6652;
   --loss: #ad1f46;
 }
 
 .dark {
   color-scheme: dark;
-  --void: #0f0518;
-  --ink: #fbf8ff;
-  --ink-soft: #c9bce3;
-  --growth: #d8b4fe;
-  --gain: #7de3f4;
+  --void: #04111c;
+  --ink: #f6fffd;
+  --ink-soft: #aecbd1;
+  --growth: #fcd34d;
+  --gain: #5eead4;
   --loss: #ff9bb0;
 }
 

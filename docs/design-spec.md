@@ -20,19 +20,25 @@ per trade, that fill when a trade wins. Everything else stays quiet.
 It is also a space trip. A small rocket rides the curve, planets mark the moments
 the money doubles or triples, and the trade cells have faces.
 
-## Colour
+## Colour: Peacock
+
+Royal blue, teal and gold, chosen by the site owner over the first purple version.
 
 | Token | Dark | Light | Use |
 | --- | --- | --- | --- |
-| `--void` | `#0F0518` | `#ECE5FB` | Page |
-| `--ink` | `#FBF8FF` | `#1E0B3B` | Headings, figures, inputs |
-| `--ink-soft` | `#C9BCE3` | `#55427A` | Labels, supporting text |
-| `--growth` | `#D8B4FE` | `#7E22CE` | Growth figures |
-| `--gain` | `#7DE3F4` | `#0B6478` | Net profit |
+| `--void` | `#04111C` | `#E0F2EF` | Page |
+| `--ink` | `#F6FFFD` | `#071D33` | Headings, figures, inputs |
+| `--ink-soft` | `#AECBD1` | `#37566A` | Labels, supporting text |
+| `--growth` | `#FCD34D` | `#8A4B04` | Growth figures |
+| `--gain` | `#5EEAD4` | `#0B6652` | Net profit |
 | `--loss` | `#FF9BB0` | `#AD1F46` | Net loss, input errors |
 
-Light source and main buttons: `linear-gradient(135deg, #6366F1, #8B5CF6, #D946EF)`.
-White button text sits on the darker `#4F46E5 → #7C3AED → #A21CAF` so it passes 4.5:1.
+- Light source (curve, winning cells, slider): `#1E40AF → #0D9488 → #FBBF24`
+- Main buttons: the darker `#1E3A8A → #0F766E → #92580A`, so white text passes 4.5:1
+- Money put in: `#172554 → #134E6B`
+
+Glass, lines and shadows are mixed from these in `src/app/globals.css`, so changing
+the palette means changing only the values at the top of that file.
 Gain and loss always carry a + or − sign as well as a colour.
 
 ## Type
@@ -47,10 +53,10 @@ Width does the work of a second typeface.
 
 ## Glass
 
-- Fill: violet at 14% (dark), white at 58% (light)
+- Fill: teal at 14% (dark), white at 58% (light)
 - Blur 20px, saturate 160%
 - Edge: 1px, lighter along the top
-- Shadow: `0 24px 48px` violet-black, soft
+- Shadow: `0 24px 48px` tinted dark, soft
 - Radius: 28px panels, 14px inputs, full pills for actions
 - Glass is never placed on glass
 
@@ -74,7 +80,7 @@ two rows of five and the table scrolls inside its own panel.
 ## Components and states
 
 - **Button:** 48px tall. Hover brightens, press scales to 0.98.
-- **Input:** 52px tall. Focus shows a 2px violet ring. An error shows rose text saying what to enter.
+- **Input:** 52px tall. Focus shows a 2px gold (dark) or teal (light) ring. An error shows rose text saying what to enter.
 - **Curve:** hover or drag to fly the rocket to any year and read its value. "Launch again" replays the flight.
 - **Planets:** mark 2×, 3×, 5× and beyond, showing the latest three. Each pops as the rocket passes.
 - **Altitude badge:** goes from "On the launch pad" to "Deep space!" as the multiple rises.
@@ -102,5 +108,5 @@ to its new shape and the totals roll to their new values. All of it stops with r
 - The skill's default Inter became Anek Latin, so the page has its own voice.
 - Its grid of metric cards became the full-width curve, because the projection is
   the reason to visit.
-- Its green for profit became ice blue, which stays clear of purple and is easier to
-  tell from rose for colour-blind visitors.
+- Profit and loss are teal and rose, and never rely on colour alone.
+- The first palette, purple, became Peacock.

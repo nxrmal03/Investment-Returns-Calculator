@@ -26,7 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={anek.variable} suppressHydrationWarning>
       <body>
-        <ClerkProvider appearance={{ variables: { colorPrimary: "#7c3aed" } }}>
+        <ClerkProvider appearance={{ variables: { colorPrimary: "#0f766e" } }}>
           <ThemeProvider>
             <Stars />
             {children}
