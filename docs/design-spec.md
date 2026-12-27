@@ -64,13 +64,14 @@ Width does the work of a second typeface.
 
 ```
 Homepage, desktop                      Homepage, phone
-┌ glass header ───────────────────┐    ┌ header ─────┐
+┌─────────── InvestIQ ────────────┐    ┌─ InvestIQ ──┐
 │ ┌ glass ───┐   In 10 years...   │    │ In 10 years │
 │ │ controls │   ₹3,10,585        │    │ ₹3,10,585   │
 │ │          │   put in | growth  │    │ ~ curve ~   │
 │ └──────────┘            ___/▓▓▓ │    │ ┌ glass ──┐ │
 │ ______________-----▓▓▓▓▓▓▓▓▓▓▓▓ │    │ │controls │ │
-└ curve, full width ──────────────┘    └─┴─────────┴─┘
+│ curve, full ┌ dock ┐ width      │    │ └─────────┘ │
+└─────────────┴──────┴────────────┘    └── ┌ dock ┐ ─┘
 ```
 
 Capital Planner: controls and live result side by side, ten cells across the
@@ -86,7 +87,8 @@ two rows of five and the table scrolls inside its own panel.
 - **Altitude badge:** goes from "On the launch pad" to "Deep space!" as the multiple rises.
 - **Surprise me:** settles the ten slots one by one with an even chance each. Confetti only when the result is a profit.
 - **Trade cell:** a toggle button. It fills and smiles for a win, drops and frowns for a loss, and always has a text label.
-- **Theme toggle:** follows the device first, then the visitor's choice.
+- **Dock:** the main navigation, fixed at the bottom on every screen size, chosen by the site owner over a top bar. Each item has an icon and a word, and lifts on hover. The current page is filled. It is more solid than other glass, because the page scrolls behind it.
+- **Theme toggle:** sits in the dock. Follows the device first, then the visitor's choice.
 
 ## Motion
 

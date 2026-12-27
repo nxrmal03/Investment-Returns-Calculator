@@ -1,104 +1,73 @@
 "use client";
 
+import { DockIcon } from "@/components/DockIcon";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/nextjs";
+import { SignInButton, UserButton, useAuth } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 
 const LINKS = [
-  { href: "/", label: "Calculator" },
-  { href: "/capital-planner", label: "Capital Planner" },
+  { href: "/", label: "Calculator", icon: "M3 19c8 0 13-4 17-13M15 5h5.5L21 11" },
+  { href: "/capital-planner", label: "Planner", icon: "M5 20V10M10 20V4M15 20v-7M20 20V7" },
 ];
 
+/** The site name at the top, and the dock that floats at the bottom of every page. */
 export function SiteHeader() {
   const { isSignedIn } = useAuth();
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  const links = LINKS.map(({ href, label }) => {
-    const current = pathname === href;
-    return (
-      <Link
-        key={href}
-        href={href}
-        aria-current={current ? "page" : undefined}
-        onClick={() => setOpen(false)}
-        className={`flex h-11 items-center rounded-full px-4 transition-colors ${
-          current ? "bg-highlight font-semibold text-ink" : "font-medium text-soft hover:text-ink"
-        }`}
-      >
-        {label}
-      </Link>
-    );
-  });
 
   return (
-    <header className="sticky top-3 z-50 px-3 sm:px-6">
-      <div className="glass mx-auto max-w-6xl rounded-[28px] py-1.5 pl-5 pr-1.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-6">
-            <Link href="/" className="font-wide flex h-11 items-center text-lg">
-              InvestIQ
-            </Link>
-            <nav aria-label="Main" className="hidden gap-1 md:flex">
-              {links}
-            </nav>
-          </div>
-          <div className="flex items-center gap-1">
-            <ThemeToggle />
-            {isSignedIn ? (
-              <span className="flex size-11 items-center justify-center">
-                <UserButton />
-              </span>
-            ) : (
-              <>
-                <SignInButton mode="modal">
-                  <button type="button" className="hidden h-11 rounded-full px-4 font-medium text-soft transition-colors hover:text-ink md:block">
-                    Sign in
-                  </button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <button type="button" className="btn-primary h-11 rounded-full px-5 font-semibold">
-                    Sign up
-                  </button>
-                </SignUpButton>
-              </>
-            )}
-            <button
-              type="button"
-              className="inline-flex size-11 items-center justify-center rounded-full md:hidden"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen(!open)}
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                <path d={open ? "M6 6l12 12M18 6 6 18" : "M4 8h16M4 16h16"} />
-              </svg>
+    <>
+      <header className="flex justify-center px-5 pt-4">
+        <Link href="/" className="font-wide flex h-11 items-center text-xl">
+          InvestIQ
+        </Link>
+      </header>
+      <div className="dock glass fixed left-1/2 z-50 flex -translate-x-1/2 rounded-[28px] p-1.5">
+        <nav aria-label="Main" className="flex">
+          {LINKS.map(({ href, label, icon }) => {
+            const current = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={current ? "page" : undefined}
+                className={`dock-item ${current ? "btn-primary font-semibold" : ""}`}
+              >
+                <DockIcon>
+                  <path d={icon} />
+                </DockIcon>
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+        <span className="mx-1 my-3 w-px bg-line-strong" aria-hidden="true" />
+        <ThemeToggle />
+        {isSignedIn ? (
+          <span className="dock-item">
+            <UserButton />
+          </span>
+        ) : (
+          <SignInButton mode="modal">
+            <button type="button" className="dock-item">
+              <DockIcon>
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5" />
+              </DockIcon>
+              Sign in
             </button>
-          </div>
-        </div>
-        {open && (
-          <nav id="mobile-menu" aria-label="Main" className="flex flex-col gap-1 pb-3 pr-3.5 pt-2 md:hidden">
-            {links}
-            {!isSignedIn && (
-              <SignInButton mode="modal">
-                <button type="button" className="flex h-11 items-center rounded-full px-4 font-medium text-soft">
-                  Sign in
-                </button>
-              </SignInButton>
-            )}
-          </nav>
+          </SignInButton>
         )}
       </div>
-    </header>
+    </>
   );
 }
 
 export function SiteFooter() {
+  // The space below keeps the last line clear of the dock.
   return (
-    <footer className="px-6 py-10 text-center text-soft">
+    <footer className="px-6 pt-10 pb-32 text-center text-soft">
       For educational and planning purposes only. Actual returns will vary.
     </footer>
   );
