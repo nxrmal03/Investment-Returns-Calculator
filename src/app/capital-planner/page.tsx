@@ -22,7 +22,6 @@ export default function CapitalPlannerPage() {
             <div className="hidden items-center gap-5 text-sm md:flex" style={{ color: "var(--text-muted)" }}>
               <Link href="/#calculator" className="transition hover:text-[var(--text)]">Calculator</Link>
               <span style={{ color: "var(--text)" }}>Capital Planner</span>
-              <Link href="/news" className="transition hover:text-[var(--text)]">Daily Read</Link>
             </div>
           </div>
           <div className="flex items-center gap-2">

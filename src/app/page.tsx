@@ -8,7 +8,7 @@ import { useAuth } from "@clerk/nextjs";
 import { SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { calculateReturns } from "@/lib/finance";
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 
 const DEFAULTS: InvestmentFormValues = {
   principal: "100000",
@@ -37,36 +37,11 @@ function validate(values: InvestmentFormValues): InvestmentFormErrors {
   return errors;
 }
 
-interface NewsArticle {
-  id: number;
-  headline: string;
-  source: string;
-  url: string;
-  image: string;
-  datetime: number;
-}
-
-function timeAgo(unix: number) {
-  const diff = Math.floor(Date.now() / 1000) - unix;
-  if (diff < 60) return `${diff}s ago`;
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  return `${Math.floor(diff / 86400)}d ago`;
-}
-
 export default function Home() {
   const { isSignedIn } = useAuth();
   const [values, setValues] = useState<InvestmentFormValues>(DEFAULTS);
   const errors = useMemo(() => validate(values), [values]);
   const hasErrors = Object.keys(errors).length > 0;
-  const [news, setNews] = useState<NewsArticle[]>([]);
-
-  useEffect(() => {
-    fetch("/api/news?type=general")
-      .then((r) => r.json())
-      .then((d) => Array.isArray(d) && setNews(d.slice(0, 3)))
-      .catch(() => {});
-  }, []);
 
   const result = useMemo(() => {
     if (hasErrors) return { totalInvested: 0, totalValue: 0, estimatedReturns: 0 };
@@ -92,7 +67,6 @@ export default function Home() {
             <div className="hidden items-center gap-5 text-sm md:flex" style={{ color: "var(--text-muted)" }}>
               <a href="#calculator" className="transition hover:text-[var(--text)]">Calculator</a>
               <Link href="/capital-planner" className="transition hover:text-[var(--text)]">Capital Planner</Link>
-              <Link href="/news" className="transition hover:text-[var(--text)]">Daily Read</Link>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -122,7 +96,7 @@ export default function Home() {
         <div className="mx-auto max-w-2xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium" style={{ borderColor: "var(--border)", background: "var(--surface)", color: "var(--text-muted)" }}>
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--accent)" }} />
-            Free · Real-time market data
+            Free · Results as you type
           </div>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl" style={{ color: "var(--text)" }}>
             Plan your investments
@@ -130,7 +104,7 @@ export default function Home() {
             <span style={{ color: "var(--accent)" }}>with confidence</span>
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            Calculate compound returns, plan capital allocation, and read daily market news — all in one clean tool.
+            Calculate compound returns and plan capital allocation — all in one clean tool.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
@@ -141,11 +115,11 @@ export default function Home() {
               Open calculator
             </a>
             <Link
-              href="/news"
+              href="/capital-planner"
               className="rounded-lg border px-5 py-2.5 text-sm font-medium transition hover:border-[var(--border-strong)]"
               style={{ background: "var(--surface)", borderColor: "var(--border)", color: "var(--text)" }}
             >
-              Today&apos;s news →
+              Capital Planner →
             </Link>
           </div>
         </div>
@@ -202,33 +176,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* News preview */}
-      <section className="border-b px-5 py-14" style={{ borderColor: "var(--border)", background: "var(--bg-subtle)" }}>
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-6 flex items-end justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--accent)" }}>Market Intel</p>
-              <h2 className="mt-1 text-xl font-semibold" style={{ color: "var(--text)" }}>Today&apos;s Trading News</h2>
-            </div>
-            <Link href="/news" className="text-sm font-medium transition hover:opacity-70" style={{ color: "var(--accent)" }}>
-              View all →
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {news.length > 0
-              ? news.map((a) => <NewsCard key={a.id} article={a} />)
-              : Array.from({ length: 3 }).map((_, i) => <SkeletonCard key={i} />)}
-          </div>
-        </div>
-      </section>
-
       {/* Footer */}
       <footer className="px-5 py-8">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4">
           <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>InvestIQ</span>
           <div className="flex gap-5 text-xs" style={{ color: "var(--text-muted)" }}>
             <Link href="/capital-planner" className="hover:text-[var(--text)] transition">Capital Planner</Link>
-            <Link href="/news" className="hover:text-[var(--text)] transition">Daily Read</Link>
           </div>
           <span className="text-xs" style={{ color: "var(--text-faint)" }}>For educational purposes only.</span>
         </div>
@@ -236,49 +189,3 @@ export default function Home() {
     </div>
   );
 }
-
-function NewsCard({ article }: { article: NewsArticle }) {
-  return (
-    <a
-      href={article.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex flex-col overflow-hidden rounded-xl border transition hover:shadow-md"
-      style={{ background: "var(--surface)", borderColor: "var(--border)" }}
-    >
-      {article.image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={article.image}
-          alt=""
-          className="h-32 w-full object-cover"
-          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-        />
-      )}
-      <div className="flex flex-1 flex-col p-3">
-        <div className="flex items-center gap-1.5 text-[10px]" style={{ color: "var(--text-faint)" }}>
-          <span>{article.source}</span>
-          <span>·</span>
-          <span>{timeAgo(article.datetime)}</span>
-        </div>
-        <p className="mt-1.5 flex-1 text-sm font-medium leading-snug transition-colors group-hover:text-[var(--accent)] line-clamp-3" style={{ color: "var(--text)" }}>
-          {article.headline}
-        </p>
-      </div>
-    </a>
-  );
-}
-
-function SkeletonCard() {
-  return (
-    <div className="overflow-hidden rounded-xl border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
-      <div className="h-32 animate-pulse" style={{ background: "var(--bg-subtle)" }} />
-      <div className="p-3 space-y-2">
-        <div className="h-2.5 w-16 animate-pulse rounded" style={{ background: "var(--bg-subtle)" }} />
-        <div className="h-3.5 w-full animate-pulse rounded" style={{ background: "var(--bg-subtle)" }} />
-        <div className="h-3.5 w-4/5 animate-pulse rounded" style={{ background: "var(--bg-subtle)" }} />
-      </div>
-    </div>
-  );
-}
-
