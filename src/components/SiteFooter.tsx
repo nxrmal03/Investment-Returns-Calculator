@@ -40,8 +40,8 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="flex flex-col gap-x-8 gap-y-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <Logo className="self-start text-3xl" />
+        <div className="flex flex-col items-center gap-x-8 gap-y-4 py-8 sm:flex-row sm:justify-between">
+          <Logo className="text-3xl" />
           <nav aria-label="Footer" className="flex gap-x-6 font-medium whitespace-nowrap sm:gap-x-8 sm:text-lg">
             <Link href="/" className="flex h-11 items-center underline-offset-4 hover:underline">
               Returns calculator
@@ -51,7 +51,7 @@ export function SiteFooter() {
             </Link>
           </nav>
         </div>
-        <div className="flex flex-col gap-x-8 gap-y-2 border-t border-line-strong pt-5 text-soft sm:flex-row sm:justify-between">
+        <div className="flex flex-col gap-x-8 gap-y-2 border-t border-line-strong pt-5 text-center text-balance text-soft sm:flex-row sm:justify-between sm:text-left">
           <p>
             Figures in the strip assume {ANNUAL_RATE}% a year. For educational and planning purposes only. Actual
             returns will vary.

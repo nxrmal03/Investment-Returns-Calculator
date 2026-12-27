@@ -89,7 +89,7 @@ two rows of five and the table scrolls inside its own panel.
 - **Trade cell:** a toggle button. It fills and smiles for a win, drops and frowns for a loss, and always has a text label.
 - **Logo:** the smiling rocket, climbing, with "Arise" to its right. It always appears as that pair, and the rocket alone on a blue and teal tile is the browser tab icon.
 - **Sign-in and sign-up:** a gold sun rises over the sea behind Clerk's form. On phones a smaller sun rises from behind the form's top edge, so it isn't covered. Clerk's form, pop-ups and account menu take the palette from `src/lib/clerkAppearance.ts`.
-- **Footer:** a strip of example monthly investments slides past, worked out by the calculator's own formula at 12% a year. It pauses on hover or focus, and stands still and scrolls by hand with reduced motion. Below it, the logo, the two tool links and the disclaimer share the page's left and right edges.
+- **Footer:** a strip of example monthly investments slides past, worked out by the calculator's own formula at 12% a year. It pauses on hover or focus, and stands still and scrolls by hand with reduced motion. Below it, the logo, the two tool links and the disclaimer share the page's left and right edges, and are centered on phones.
 - **Dock:** the main navigation, fixed at the bottom on every screen size, chosen by the site owner over a top bar. Each item has an icon and a word, and lifts on hover. The current page is filled. It is more solid than other glass, because the page scrolls behind it.
 - **Theme toggle:** sits in the dock. Follows the device first, then the visitor's choice.
 
