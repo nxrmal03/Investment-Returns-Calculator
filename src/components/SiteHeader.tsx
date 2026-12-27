@@ -20,7 +20,7 @@ export function SiteHeader() {
     <>
       <header className="flex justify-center px-5 pt-4">
         <Link href="/" className="font-wide flex h-11 items-center text-xl">
-          InvestIQ
+          Arise
         </Link>
       </header>
       <div className="dock glass fixed left-1/2 z-50 flex -translate-x-1/2 rounded-[28px] p-1.5">

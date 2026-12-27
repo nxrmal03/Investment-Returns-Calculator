@@ -1,4 +1,4 @@
-# InvestIQ design spec: futuristic glass
+# Arise design spec: futuristic glass
 
 Written with the `ui-ux-futuristic-designer` skill, then reviewed and built with
 `frontend-design`. Calculation formulas (`src/lib/finance.ts`) and sign-in
@@ -64,7 +64,7 @@ Width does the work of a second typeface.
 
 ```
 Homepage, desktop                      Homepage, phone
-┌─────────── InvestIQ ────────────┐    ┌─ InvestIQ ──┐
+┌───────────── Arise ─────────────┐    ┌─── Arise ───┐
 │ ┌ glass ───┐   In 10 years...   │    │ In 10 years │
 │ │ controls │   ₹3,10,585        │    │ ₹3,10,585   │
 │ │          │   put in | growth  │    │ ~ curve ~   │

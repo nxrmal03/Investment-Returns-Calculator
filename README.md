@@ -1,4 +1,4 @@
-# Investment Returns Calculator (Next.js + React + Tailwind)
+# Arise: Investment Returns Calculator
 
 A modern, responsive investment returns calculator built with **Next.js App Router** and **Tailwind CSS**. It supports **lump sum** and **SIP (monthly contribution)** modes, real-time calculation, validation, INR formatting, and dark mode.
 

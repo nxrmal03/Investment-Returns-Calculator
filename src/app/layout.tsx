@@ -13,7 +13,7 @@ const anek = Anek_Latin({
 });
 
 export const metadata: Metadata = {
-  title: "Investment Returns Calculator",
+  title: "Arise: Investment Returns Calculator",
   description:
     "See what a lump sum or monthly SIP could grow to, and plan your capital across trades.",
 };
