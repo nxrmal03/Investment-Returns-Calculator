@@ -15,6 +15,7 @@ A modern, responsive investment returns calculator built with **Next.js App Rout
   - Total value (invested + returns)
 - **Visualization**:
   - Animated growth curve: hover or drag to read any year
+- **Capital Planner** (`/capital-planner`): splits capital into 10 slots and shows every mix of wins and losses
 - **UX**:
   - Responsive, fintech-style UI
   - Real-time updates

@@ -1,6 +1,9 @@
 import { CapitalSlotPlanner } from "@/components/CapitalSlotPlanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Capital Planner" };
 
 export default function CapitalPlannerPage() {
   return (

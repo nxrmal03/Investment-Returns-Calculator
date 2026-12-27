@@ -355,6 +355,9 @@ body::before {
   .float {
     animation: float 3.2s ease-in-out infinite alternate;
   }
+  .orbit {
+    animation: orbit 14s linear infinite;
+  }
   .pop {
     animation: pop 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
   }
@@ -380,6 +383,11 @@ body::before {
   }
 }
 
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
 @keyframes ticker {
   to {
     transform: translateX(-100%);
