@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -8,4 +9,5 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// With SENTRY_AUTH_TOKEN, SENTRY_ORG and SENTRY_PROJECT set, builds upload source maps so alerts name the real file and line.
+export default withSentryConfig(nextConfig, { silent: true, telemetry: false });

@@ -4,6 +4,7 @@ import { Anek_Latin } from "next/font/google";
 import "./globals.css";
 import { Stars } from "@/components/Fun";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { VisitorStats } from "@/components/VisitorStats";
 import { clerkAppearance, clerkWording } from "@/lib/clerkAppearance";
 
 // latin-ext carries the ₹ sign.
@@ -43,6 +44,7 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
         </ClerkProvider>
+        <VisitorStats />
       </body>
     </html>
   );

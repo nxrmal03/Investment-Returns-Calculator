@@ -44,6 +44,8 @@ Uses monthly compounding:
 - **Tailwind CSS**
 - **next-themes** (dark mode)
 - **Clerk** (sign-in)
+- **Vercel Web Analytics** (visitor statistics)
+- **Sentry** (error alerts)
 
 ## Getting started (local)
 
@@ -64,6 +66,14 @@ Sign-in needs two keys from the [Clerk dashboard](https://dashboard.clerk.com/~/
 - `CLERK_SECRET_KEY`
 
 For local work, put them in `.env.local` and never commit that file. On Vercel, add them under Settings, Environment Variables, for both **Production** (the live site) and **Preview** (test copies of pull requests), then redeploy. Without the secret key, every page answers "Internal Server Error".
+
+## Visitor statistics
+
+[Vercel Web Analytics](https://vercel.com/docs/analytics) counts visitors and page views without cookies. Turn it on once: open the project in Vercel, choose **Analytics**, click **Enable**, then redeploy. Only the page address is sent, without anything after `?` or `#`.
+
+## Error alerts
+
+[Sentry](https://sentry.io) emails you when a page breaks, in the browser or on the server. It stays off until `NEXT_PUBLIC_SENTRY_DSN` is set. Adding Sentry to the project from the [Vercel marketplace](https://vercel.com/marketplace/sentry/sentry) sets that and the `SENTRY_*` variables used for readable error locations; redeploy afterwards. Reports leave out who the visitor is, cookies, headers and query strings (`src/lib/errorAlerts.ts`).
 
 ## Scripts
 
